@@ -1,0 +1,1123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ralicha Church</title>
+
+    <link rel="stylesheet" href="Ralicha.css">
+
+    <script src="Ralicha.js" defer></script>
+
+    <style>
+
+/* ==========================================
+   RALICHA ABOUT PAGE
+   Isolated styling
+=========================================== */
+
+.rh-about-page {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px clamp(15px, 3vw, 35px);
+    color: #f8fafc;
+    font-family: 'Outfit', Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.rh-about-page *,
+.rh-about-page *::before,
+.rh-about-page *::after {
+    box-sizing: border-box;
+}
+
+.rh-about-page img {
+    display: block;
+    max-width: 100%;
+}
+
+.rh-about-page p {
+    line-height: 1.8;
+}
+
+
+/* HERO */
+
+.rh-about-hero {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: clamp(30px, 6vw, 70px);
+    overflow: hidden;
+    border-radius: 17px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background:
+        url("https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+}
+
+.rh-about-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(11,14,20,0.96),
+        rgba(11,14,20,0.7),
+        rgba(11,14,20,0.25)
+    );
+}
+
+.rh-about-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+.rh-about-hero-content > span,
+.rh-about-label,
+.rh-about-section-heading > span,
+.rh-about-purpose-card > span,
+.rh-about-scripture > span,
+.rh-about-cta > span {
+    color: #fca311;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.rh-about-hero h1 {
+    margin: 20px 0;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+}
+
+.rh-about-hero h1 strong {
+    color: #fca311;
+}
+
+.rh-about-hero-content p {
+    max-width: 580px;
+    color: #e0e0e0;
+}
+
+.rh-about-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 23px;
+    margin-top: 20px;
+    border-radius: 7px;
+    background: #fca311;
+    color: #111 !important;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.rh-about-btn:hover {
+    background: #ffb703;
+    transform: translateY(-3px);
+}
+
+.rh-about-btn-outline {
+    background: transparent;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.rh-about-btn-outline:hover {
+    color: #fca311 !important;
+    border-color: #fca311;
+    background: transparent;
+}
+
+
+/* GENERAL SECTIONS */
+
+.rh-about-section {
+    margin: 80px 0;
+}
+
+.rh-about-section-heading {
+    max-width: 750px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.rh-about-section-heading h2,
+.rh-about-intro-text h2 {
+    margin: 12px 0;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.rh-about-section-heading p,
+.rh-about-intro-text p {
+    color: #aab1bd;
+}
+
+
+/* INTRODUCTION */
+
+.rh-about-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.rh-about-intro-image {
+    height: 380px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.rh-about-intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rh-about-intro-text p {
+    margin-bottom: 15px;
+}
+
+.rh-about-intro-text h2 {
+    margin-top: 15px;
+}
+
+
+/* VISION AND MISSION */
+
+.rh-about-purpose {
+    padding: 65px 25px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: rgba(252,163,17,0.035);
+}
+
+.rh-about-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.rh-about-purpose-card {
+    padding: 35px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.025);
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.rh-about-purpose-card:hover {
+    transform: translateY(-5px);
+    border-color: #fca311;
+}
+
+.rh-about-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(252,163,17,0.12);
+    color: #fca311;
+    font-size: 25px;
+}
+
+.rh-about-purpose-card h3 {
+    margin: 15px 0;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 25px;
+}
+
+.rh-about-purpose-card p {
+    color: #aab1bd;
+    font-size: 14px;
+}
+
+
+/* BELIEFS */
+
+.rh-about-beliefs-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.rh-about-beliefs-text h2 {
+    margin: 15px 0;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 38px;
+}
+
+.rh-about-beliefs-text p {
+    color: #aab1bd;
+}
+
+.rh-about-text-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #fca311 !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rh-about-beliefs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rh-about-beliefs-list article {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.025);
+}
+
+.rh-about-beliefs-list article > span {
+    color: #fca311;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.rh-about-beliefs-list h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 17px;
+}
+
+.rh-about-beliefs-list p {
+    margin: 0;
+    color: #aab1bd;
+    font-size: 13px;
+}
+
+
+/* VALUES */
+
+.rh-about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.rh-about-value-card {
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.025);
+    transition: 0.3s ease;
+}
+
+.rh-about-value-card:hover {
+    transform: translateY(-5px);
+    border-color: #fca311;
+}
+
+.rh-about-value-card > span {
+    color: #fca311;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.rh-about-value-card h3 {
+    color: #fff;
+    font-size: 18px;
+}
+
+.rh-about-value-card p {
+    color: #aab1bd;
+    font-size: 14px;
+}
+
+
+/* MINISTRIES */
+
+.rh-about-ministry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.rh-about-ministry-grid a {
+    display: block;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.025);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.rh-about-ministry-grid a:hover {
+    transform: translateY(-5px);
+    border-color: #fca311;
+}
+
+.rh-about-ministry-grid h3 {
+    color: #fff;
+    font-size: 18px;
+}
+
+.rh-about-ministry-grid p {
+    color: #aab1bd;
+    font-size: 14px;
+}
+
+
+/* SCRIPTURE */
+
+.rh-about-scripture {
+    padding: 70px 25px;
+    margin: 80px 0;
+    text-align: center;
+    border-radius: 15px;
+    background:
+        linear-gradient(rgba(11,14,20,0.78), rgba(11,14,20,0.92)),
+        url("https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1600&q=85")
+        center/cover;
+}
+
+.rh-about-scripture h2 {
+    max-width: 850px;
+    margin: 25px auto;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(25px, 4vw, 40px);
+}
+
+.rh-about-scripture p {
+    color: #fca311;
+    font-weight: 700;
+}
+
+
+/* CTA */
+
+.rh-about-cta {
+    padding: 65px 25px;
+    margin: 60px 0;
+    text-align: center;
+}
+
+.rh-about-cta h2 {
+    margin: 15px 0;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.rh-about-cta p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #aab1bd;
+}
+
+.rh-about-cta-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .rh-about-values-grid,
+    .rh-about-ministry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rh-about-beliefs-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .rh-about-hero {
+        min-height: 400px;
+        padding: 30px 22px;
+    }
+
+    .rh-about-hero h1 {
+        font-size: 39px;
+    }
+
+    .rh-about-intro-grid,
+    .rh-about-purpose-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rh-about-intro-image {
+        height: 260px;
+    }
+
+    .rh-about-values-grid,
+    .rh-about-ministry-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rh-about-section {
+        margin: 55px 0;
+    }
+
+    .rh-about-purpose {
+        padding: 45px 15px;
+    }
+
+    .rh-about-cta-actions {
+        flex-direction: column;
+    }
+
+    .rh-about-cta-actions .rh-about-btn {
+        width: 100%;
+    }
+
+}
+
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- TOP NAVIGATION BAR -->
+    
+<!-- TOP NAVIGATION BAR -->
+<nav id="sidebar" class="menu-collapsed">
+
+    <ul>
+
+        <!-- LOGO -->
+        <li>
+            <span id="logo">RALICHA CHURCH</span>
+        </li>
+
+
+        <!-- HOME -->
+        <li >
+            <a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Z"/>
+                </svg>
+                <span>Home</span>
+            </a>
+        </li>
+
+
+        <!-- DASHBOARD -->
+        <li>
+            <a href="dashboard.html">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Z"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <!-- ABOUT US DROPDOWN -->
+
+
+
+        <!-- CELL GROUPS -->
+        <li>
+            <a href="Cellgroups.html">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M480-480q-28 0-46-21t-13-49l12-72q8-43 40.5-70.5T480-720q44 0 76.5 27.5T597-622l12 72q5 28-13 49t-46 21H411Zm-240 240v-65q0-65 66.5-105T480-450q108 0 174 40t66 105v65H240Z"/>
+                </svg>
+                <span>Cell Groups</span>
+            </a>
+        </li>
+
+
+        <!-- MINISTRIES DROPDOWN -->
+        <li>
+
+            <button type="button"
+                onclick="toggleSubMenu(this)"
+                class="dropdown-btn">
+
+                <span>Ministries</span>
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+                </svg>
+
+            </button>
+
+            <ul class="sub-menu">
+                <li><a href="Children.html">Children</a></li>
+                <li><a href="Men.html">Men</a></li>
+                <li><a href="Women.html">Women</a></li>
+                <li><a href="praiseW.html">Praise and Worship</a></li>
+            </ul>
+
+        </li>
+
+
+        <!-- ASSETS DROPDOWN -->
+        <li data-admin-only>
+
+            <button type="button"
+                onclick="toggleSubMenu(this)"
+                class="dropdown-btn">
+
+                <span>Assets</span>
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+                </svg>
+
+            </button>
+
+            <ul class="sub-menu">
+                <li><a href="admin.html#finance">Finance</a></li>
+                <li><a href="admin.html">Inventory</a></li>
+            </ul>
+
+        </li>
+
+        <li class="active">
+    <button type="button"
+        onclick="toggleSubMenu(this)"
+        class="dropdown-btn">
+
+        <span>About Us</span>
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960">
+            <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+        </svg>
+
+    </button>
+
+    <ul class="sub-menu">
+        <li class="active">
+            <a href="about.html">Who We Are</a>
+        </li>
+
+        <li>
+            <a href="history.html">Our History</a>
+        </li>
+    </ul>
+</li>
+
+
+        <!-- HAMBURGER BUTTON -->
+        <li class="nav-toggle-item">
+
+            <button type="button"
+                id="navToggle"
+                class="nav-toggle-btn"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+
+                <svg id="hamburgerIcon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+
+                    <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
+
+                </svg>
+
+            </button>
+
+        </li>
+
+    </ul>
+
+</nav>
+
+
+
+    <!-- MAIN CONTENT -->
+    
+<!-- ==========================================
+     RALICHA CHURCH - ABOUT PAGE
+=========================================== -->
+
+<div class="rh-about-page">
+
+    <!-- ABOUT HERO -->
+    <section class="rh-about-hero">
+
+        <div class="rh-about-hero-overlay"></div>
+
+        <div class="rh-about-hero-content">
+
+            <span>GET TO KNOW US</span>
+
+            <h1>More Than a Church.<br>
+                <strong>A Family in Christ.</strong>
+            </h1>
+
+            <p>
+                Discover who we are, what we believe, and the heart
+                behind everything we do as a community of faith.
+            </p>
+
+            <a href="#rh-about-story" class="rh-about-btn">
+                Discover Our Story
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="rh-about-section" id="rh-about-story">
+
+        <div class="rh-about-intro-grid">
+
+            <div class="rh-about-intro-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=85"
+                    alt="Church community gathered together">
+
+            </div>
+
+            <div class="rh-about-intro-text">
+
+                <span class="rh-about-label">OUR STORY</span>
+
+                <h2>Who We Are</h2>
+
+                <p>
+                    RALICHA Church is a community committed to knowing God,
+                    growing in His Word, and making His love known to the world.
+                </p>
+
+                <p>
+                    We believe that the church is not merely a building
+                    or a weekly gathering. It is a family of believers
+                    called to worship God, encourage one another, serve
+                    faithfully, and live out the Gospel.
+                </p>
+
+                <p>
+                    Our desire is to provide an environment where people
+                    can encounter Christ, discover their God-given gifts,
+                    and grow into the people God has called them to be.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VISION AND MISSION -->
+    <section class="rh-about-section rh-about-purpose">
+
+        <div class="rh-about-section-heading">
+
+            <span>OUR PURPOSE</span>
+
+            <h2>What Drives Us</h2>
+
+            <p>
+                Everything we do is guided by our desire to honour God
+                and fulfil His purpose for the church.
+            </p>
+
+        </div>
+
+        <div class="rh-about-purpose-grid">
+
+            <article class="rh-about-purpose-card">
+
+                <div class="rh-about-icon">✦</div>
+
+                <span>OUR VISION</span>
+
+                <h3>To make Christians well conversant with Christ and portray love amongst themselves.</h3>
+
+                <p>
+                    We envision a Christ-centred community whose lives
+                    reflect the love, character, and truth of Jesus Christ.
+                </p>
+
+            </article>
+
+            <article class="rh-about-purpose-card">
+
+                <div class="rh-about-icon">✝</div>
+
+                <span>OUR MISSION</span>
+
+                <h3>To make the word of God be known not only to the participants but also to the neighbors, nationwide and worldwide.</h3>
+
+                <p>
+                    We are committed to worshipping God, making disciples,
+                    nurturing spiritual growth, serving others, and
+                    reaching our communities with the Gospel.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR BELIEFS -->
+    <section class="rh-about-section">
+
+        <div class="rh-about-beliefs-grid">
+
+            <div class="rh-about-beliefs-text">
+
+                <span class="rh-about-label">OUR FOUNDATION</span>
+
+                <h2>What We Believe</h2>
+
+                <p>
+                    Our faith is rooted in the Word of God. We seek to
+                    live according to biblical truth and to reflect
+                    Christ in everything we do.
+                </p>
+
+                <p>
+                    The following are central Christian convictions
+                    that guide our faith and fellowship. They should
+                    be aligned with RALICHA's officially adopted
+                    statement of faith.
+                </p>
+
+                <a href="Contact.html" class="rh-about-text-link">
+                    Have a Question? Contact Us →
+                </a>
+
+            </div>
+
+            <div class="rh-about-beliefs-list">
+
+                <article>
+                    <span>01</span>
+                    <div>
+                        <h3>The Authority of Scripture</h3>
+                        <p>
+                            We believe the Bible is God's Word and
+                            our guide for faith and life.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <div>
+                        <h3>God the Creator</h3>
+                        <p>
+                            We believe in one true God, the Creator
+                            and Sustainer of all things.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <div>
+                        <h3>Jesus Christ</h3>
+                        <p>
+                            We believe in Jesus Christ, His death
+                            and resurrection, and His saving grace.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <span>04</span>
+                    <div>
+                        <h3>Salvation Through Grace</h3>
+                        <p>
+                            We believe salvation is God's gift,
+                            received through faith in Jesus Christ.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <span>05</span>
+                    <div>
+                        <h3>The Holy Spirit</h3>
+                        <p>
+                            We believe the Holy Spirit works in
+                            believers, transforming and empowering
+                            them for Christian living and service.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <span>06</span>
+                    <div>
+                        <h3>The Church and Its Mission</h3>
+                        <p>
+                            We believe the church is called to worship,
+                            fellowship, discipleship, and evangelism.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR VALUES -->
+    <section class="rh-about-section rh-about-values">
+
+        <div class="rh-about-section-heading">
+
+            <span>OUR CULTURE</span>
+
+            <h2>Values That Shape Us</h2>
+
+            <p>
+                These values describe the kind of community we desire
+                to build and the way we seek to serve God and one another.
+            </p>
+
+        </div>
+
+        <div class="rh-about-values-grid">
+
+    <article class="rh-about-value-card">
+        <span>01</span>
+        <h3>Teamwork</h3>
+        <p>Working together in unity to achieve the church's mission and serve God effectively.</p>
+    </article>
+
+    <article class="rh-about-value-card">
+        <span>02</span>
+        <h3>Integrity</h3>
+        <p>Upholding honesty, truthfulness, and strong moral principles in all our dealings.</p>
+    </article>
+
+    <article class="rh-about-value-card">
+        <span>03</span>
+        <h3>Accountability</h3>
+        <p>Taking responsibility for our actions, duties, decisions, and service to God and the church.</p>
+    </article>
+
+    <article class="rh-about-value-card">
+        <span>04</span>
+        <h3>Focus</h3>
+        <p>Remaining committed to our vision, mission, and purpose as a church.</p>
+    </article>
+
+    <article class="rh-about-value-card">
+        <span>05</span>
+        <h3>Commitment</h3>
+        <p>Demonstrating dedication and consistency in our faith, service, and responsibilities.</p>
+    </article>
+
+    <article class="rh-about-value-card">
+        <span>06</span>
+        <h3>Faithfulness</h3>
+        <p>Remaining faithful to God, His Word, and the responsibilities entrusted to us.</p>
+    </article>
+
+</div>
+
+    </section>
+
+
+    <!-- OUR MINISTRIES -->
+    <section class="rh-about-section">
+
+        <div class="rh-about-section-heading">
+
+            <span>GROW, SERVE AND BELONG</span>
+
+            <h2>There Is a Place for You</h2>
+
+            <p>
+                Every believer has gifts to develop and opportunities
+                to serve. Discover a ministry where you can participate.
+            </p>
+
+        </div>
+
+        <div class="rh-about-ministry-grid">
+
+            <a href="Children.html">
+                <h3>Children's Ministry</h3>
+                <p>Building a strong foundation of faith in children.</p>
+            </a>
+
+            <a href="Men.html">
+                <h3>Men's Ministry</h3>
+                <p>Encouraging godly character and brotherhood.</p>
+            </a>
+
+            <a href="Women.html">
+                <h3>Women's Ministry</h3>
+                <p>Strengthening women through faith and fellowship.</p>
+            </a>
+
+            <a href="praiseW.html">
+                <h3>Praise and Worship</h3>
+                <p>Serving God through worship and music.</p>
+            </a>
+
+            <a href="instrumentalists.html">
+                <h3>Instrumentalists</h3>
+                <p>Using musical gifts to serve the congregation.</p>
+            </a>
+
+            <a href="missions.html">
+                <h3>Missions and Evangelism</h3>
+                <p>Taking the message of Christ beyond the church.</p>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCRIPTURE -->
+    <section class="rh-about-scripture">
+
+        <span>OUR FOUNDATION IN CHRIST</span>
+
+        <h2>
+            "And whatsoever ye do, do it heartily,
+            as to the Lord, and not unto men."
+        </h2>
+
+        <p>Colossians 3:23 (KJV)</p>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="rh-about-cta">
+
+        <span>BE PART OF OUR FAMILY</span>
+
+        <h2>We Would Love to Know You.</h2>
+
+        <p>
+            Whether you are looking for a church home, seeking to grow
+            spiritually, or simply want to know more about us,
+            we would be glad to connect with you.
+        </p>
+
+        <div class="rh-about-cta-actions">
+
+            <a href="Contact.html" class="rh-about-btn">
+                Contact Us
+            </a>
+
+            <a href="events.html" class="rh-about-btn rh-about-btn-outline">
+                Explore Our Events
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+    <!-- BOTTOM FOOTER NAVIGATION -->
+    <footer class="bottom-bar">
+
+        <a href="about.html">About</a>
+        <a href="Contact.html">Contact</a>
+        <a href="events.html">Events</a>
+
+    </footer>
+<script>
+
+
+// ==========================================
+// RALICHA ABOUT PAGE JAVASCRIPT
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const aboutSections = document.querySelectorAll(
+        ".rh-about-page .rh-about-section, " +
+        ".rh-about-page .rh-about-purpose, " +
+        ".rh-about-page .rh-about-scripture, " +
+        ".rh-about-page .rh-about-cta"
+    );
+
+    if (!("IntersectionObserver" in window)) {
+        return;
+    }
+
+    const aboutObserver = new IntersectionObserver(
+        function (entries, observer) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("rh-about-visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12
+        }
+    );
+
+    aboutSections.forEach(function (section) {
+
+        section.classList.add("rh-about-reveal");
+
+        aboutObserver.observe(section);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
