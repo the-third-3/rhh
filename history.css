@@ -1,0 +1,501 @@
+
+/* ==========================================
+   RALICHA CHURCH - HISTORY PAGE
+   Isolated styling; shared navigation remains
+   controlled by ralicha.css and ralicha.js.
+=========================================== */
+
+.rh-history-page {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px clamp(15px, 3vw, 35px);
+    color: #f8fafc;
+    font-family: 'Outfit', Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.rh-history-page *,
+.rh-history-page *::before,
+.rh-history-page *::after {
+    box-sizing: border-box;
+}
+
+.rh-history-page p {
+    line-height: 1.8;
+}
+
+.rh-history-page img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* HERO SECTION */
+
+.rh-history-hero {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: clamp(30px, 6vw, 70px);
+    overflow: hidden;
+    border-radius: 17px;
+    border: 1px solid rgba(255,255,255,.1);
+
+    background:
+        url("https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+}
+
+.rh-history-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(11,14,20,.96),
+        rgba(11,14,20,.72),
+        rgba(11,14,20,.3)
+    );
+}
+
+.rh-history-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.rh-history-eyebrow,
+.rh-history-label,
+.rh-history-scripture > span {
+    color: #fca311;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.rh-history-hero h1 {
+    margin: 20px 0;
+    color: #fff;
+
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+}
+
+.rh-history-hero h1 strong {
+    color: #fca311;
+}
+
+.rh-history-hero-content > p {
+    max-width: 580px;
+    color: #e0e0e0;
+}
+
+
+/* BUTTONS */
+
+.rh-history-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 13px 23px;
+    margin-top: 20px;
+
+    border-radius: 7px;
+
+    background: #fca311;
+    color: #111 !important;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: .3s ease;
+}
+
+.rh-history-btn:hover {
+    background: #ffb703;
+    transform: translateY(-3px);
+}
+
+.rh-history-btn-outline {
+    background: transparent;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,.5);
+}
+
+.rh-history-btn-outline:hover {
+    color: #fca311 !important;
+    border-color: #fca311;
+    background: transparent;
+}
+
+.rh-history-established {
+    display: block;
+    width: fit-content;
+    margin-top: 22px;
+    padding: 8px 13px;
+
+    border: 1px solid rgba(252,163,17,.7);
+    color: #fca311;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* GENERAL SECTIONS */
+
+.rh-history-section {
+    margin: 80px 0;
+}
+
+
+/* INTRODUCTION */
+
+.rh-history-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.rh-history-intro-image {
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.rh-history-intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rh-history-intro-text h2,
+.rh-history-heading h2,
+.rh-history-legacy h2,
+.rh-history-cta h2 {
+    margin: 12px 0;
+    color: #fff;
+
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.25;
+}
+
+.rh-history-intro-text p,
+.rh-history-heading p,
+.rh-history-legacy p,
+.rh-history-cta p {
+    color: #aab1bd;
+}
+
+
+/* TIMELINE HEADING */
+
+.rh-history-heading {
+    max-width: 750px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+
+/* TIMELINE */
+
+.rh-history-timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.rh-history-timeline::before {
+    content: "";
+
+    position: absolute;
+    left: 105px;
+    top: 8px;
+    bottom: 8px;
+
+    width: 2px;
+
+    background: linear-gradient(
+        #fca311,
+        rgba(252,163,17,.12)
+    );
+}
+
+.rh-history-event {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    gap: 45px;
+
+    margin-bottom: 30px;
+}
+
+.rh-history-event::before {
+    content: "";
+
+    position: absolute;
+    left: 98px;
+    top: 25px;
+
+    width: 15px;
+    height: 15px;
+
+    border-radius: 50%;
+    background: #fca311;
+
+    border: 3px solid #0b0e14;
+    box-shadow: 0 0 0 2px #fca311;
+}
+
+.rh-history-year {
+    padding-top: 22px;
+    text-align: right;
+
+    color: #fca311;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+/* TIMELINE CARDS */
+
+.rh-history-card {
+    padding: 25px;
+
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 13px;
+
+    background: rgba(255,255,255,.025);
+
+    transition: .3s ease;
+}
+
+.rh-history-card:hover {
+    transform: translateY(-4px);
+    border-color: #fca311;
+}
+
+.rh-history-card-tag {
+    color: #fca311;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.rh-history-card h3 {
+    margin: 10px 0;
+
+    color: #fff;
+
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 23px;
+}
+
+.rh-history-card p {
+    margin: 10px 0;
+    color: #aab1bd;
+}
+
+.rh-history-note {
+    display: block;
+    margin-top: 14px;
+
+    color: #8f99a8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* LEGACY SECTION */
+
+.rh-history-legacy {
+    display: grid;
+    grid-template-columns: 1fr 230px;
+    gap: 35px;
+    align-items: center;
+
+    margin: 80px 0;
+    padding: clamp(25px, 5vw, 50px);
+
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 15px;
+
+    background: rgba(252,163,17,.035);
+}
+
+.rh-history-stat {
+    padding-left: 25px;
+    border-left: 1px solid rgba(255,255,255,.15);
+    text-align: center;
+}
+
+.rh-history-stat strong {
+    display: block;
+
+    color: #fca311;
+
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 65px;
+    line-height: 1;
+}
+
+.rh-history-stat span {
+    display: block;
+    margin-top: 12px;
+
+    color: #aab1bd;
+    font-size: 13px;
+}
+
+
+/* SCRIPTURE SECTION */
+
+.rh-history-scripture {
+    padding: 70px 25px;
+    margin: 80px 0;
+
+    text-align: center;
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            rgba(11,14,20,.78),
+            rgba(11,14,20,.92)
+        ),
+        url("https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1600&q=85")
+        center/cover;
+}
+
+.rh-history-scripture blockquote {
+    max-width: 850px;
+    margin: 25px auto;
+
+    color: #fff;
+
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(25px, 4vw, 40px);
+    line-height: 1.4;
+}
+
+.rh-history-scripture p {
+    color: #fca311;
+    font-weight: 700;
+}
+
+
+/* CALL TO ACTION */
+
+.rh-history-cta {
+    padding: 45px 20px 70px;
+    margin: 50px 0;
+    text-align: center;
+}
+
+.rh-history-cta p {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.rh-history-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .rh-history-intro {
+        grid-template-columns: 1fr;
+    }
+
+    .rh-history-intro-image {
+        height: 300px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .rh-history-hero {
+        min-height: 390px;
+        padding: 30px 22px;
+    }
+
+    .rh-history-hero h1 {
+        font-size: 39px;
+    }
+
+    .rh-history-section {
+        margin: 55px 0;
+    }
+
+    .rh-history-intro-image {
+        height: 250px;
+    }
+
+    .rh-history-timeline::before {
+        left: 8px;
+    }
+
+    .rh-history-event {
+        grid-template-columns: 1fr;
+        gap: 8px;
+
+        padding-left: 30px;
+        margin-bottom: 25px;
+    }
+
+    .rh-history-event::before {
+        left: 1px;
+        top: 7px;
+    }
+
+    .rh-history-year {
+        padding-top: 0;
+        text-align: left;
+    }
+
+    .rh-history-card {
+        padding: 20px;
+    }
+
+    .rh-history-card h3 {
+        font-size: 20px;
+    }
+
+    .rh-history-legacy {
+        grid-template-columns: 1fr;
+        margin: 55px 0;
+        text-align: center;
+    }
+
+    .rh-history-stat {
+        padding: 25px 0 0;
+
+        border-left: 0;
+        border-top: 1px solid rgba(255,255,255,.15);
+    }
+
+    .rh-history-actions {
+        flex-direction: column;
+    }
+
+    .rh-history-actions .rh-history-btn {
+        width: 100%;
+    }
+
+}
