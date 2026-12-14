@@ -1,0 +1,617 @@
+
+/* =========================================
+   RALICHA PRAISE AND WORSHIP MINISTRY
+========================================= */
+
+
+/* =========================================
+   1. MAIN PAGE
+========================================= */
+
+.pw-page {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px clamp(15px, 3vw, 35px);
+    color: #f8fafc;
+    box-sizing: border-box;
+    font-family: 'Outfit', Arial, sans-serif;
+}
+
+.pw-page *,
+.pw-page *::before,
+.pw-page *::after {
+    box-sizing: border-box;
+}
+
+.pw-page img {
+    display: block;
+    max-width: 100%;
+}
+
+.pw-page a {
+    text-decoration: none;
+}
+
+.pw-page p {
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   2. HERO SECTION
+========================================= */
+
+.pw-hero {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    padding: clamp(30px, 6vw, 75px);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+
+    background-image:
+        url("images/praise-worship.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.pw-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(11,14,20,0.97),
+        rgba(11,14,20,0.72),
+        rgba(11,14,20,0.2)
+    );
+}
+
+.pw-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.pw-label,
+.pw-section-heading > span,
+.pw-scripture > span,
+.pw-invitation-content > span {
+    color: #fca311;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.pw-hero h1 {
+    margin: 20px 0;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 6vw, 70px);
+    line-height: 1.15;
+}
+
+.pw-hero h1 span {
+    display: block;
+    color: #fca311;
+}
+
+.pw-hero-content > p {
+    max-width: 590px;
+    color: #e0e0e0;
+    font-size: 16px;
+}
+
+.pw-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+
+/* BUTTONS */
+
+.pw-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 23px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.pw-btn-gold {
+    background: #fca311;
+    color: #111 !important;
+}
+
+.pw-btn-gold:hover {
+    background: #ffb703;
+    transform: translateY(-3px);
+}
+
+.pw-btn-outline {
+    border: 1px solid rgba(255,255,255,0.6);
+    color: #fff !important;
+}
+
+.pw-btn-outline:hover {
+    border-color: #fca311;
+    color: #fca311 !important;
+}
+
+.pw-hero-indicator {
+    position: absolute;
+    z-index: 1;
+    bottom: 25px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pw-hero-indicator span {
+    width: 8px;
+    height: 8px;
+    background: #fca311;
+    border-radius: 50%;
+}
+
+.pw-hero-indicator p {
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   3. GENERAL SECTIONS
+========================================= */
+
+.pw-section {
+    margin: 85px 0;
+}
+
+.pw-section-heading {
+    max-width: 750px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.pw-section-heading h2 {
+    margin: 12px 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+    color: #fff;
+}
+
+.pw-section-heading p {
+    color: #aab1bd;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   4. INTRODUCTION
+========================================= */
+
+.pw-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.pw-intro-image {
+    height: 380px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.pw-intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.pw-intro-image:hover img {
+    transform: scale(1.05);
+}
+
+.pw-intro-content h3 {
+    margin: 15px 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    color: #fff;
+}
+
+.pw-intro-content p {
+    color: #aab1bd;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.pw-text-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #fca311 !important;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.pw-text-link:hover {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   5. SCRIPTURE SECTION
+========================================= */
+
+.pw-scripture {
+    padding: 75px 25px;
+    margin: 80px 0;
+    text-align: center;
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            rgba(11,14,20,0.82),
+            rgba(11,14,20,0.92)
+        ),
+        url("images/praise-worship.jpg");
+
+    background-position: center;
+    background-size: cover;
+}
+
+.pw-scripture h2 {
+    max-width: 850px;
+    margin: 22px auto;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(25px, 4vw, 42px);
+    line-height: 1.5;
+}
+
+.pw-scripture p {
+    color: #fca311;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   6. PURPOSE CARDS
+========================================= */
+
+.pw-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pw-purpose-card {
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 13px;
+    background: rgba(255,255,255,0.025);
+    transition: 0.3s ease;
+}
+
+.pw-purpose-card:hover {
+    transform: translateY(-6px);
+    border-color: #fca311;
+    background: rgba(252,163,17,0.04);
+}
+
+.pw-card-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: rgba(252,163,17,0.12);
+    color: #fca311;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.pw-purpose-card h3 {
+    margin: 20px 0 12px;
+    color: #fff;
+    font-size: 20px;
+}
+
+.pw-purpose-card p {
+    color: #aab1bd;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   7. ACTIVITIES
+========================================= */
+
+.pw-activities {
+    padding: 65px 30px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.025);
+}
+
+.pw-activities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pw-activity-card {
+    position: relative;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 13px;
+    background: #111722;
+    transition: 0.3s ease;
+}
+
+.pw-activity-card:hover {
+    transform: translateY(-6px);
+    border-color: #fca311;
+}
+
+.pw-activity-number {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    color: rgba(252,163,17,0.35);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.pw-activity-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(252,163,17,0.12);
+    color: #fca311;
+    font-size: 25px;
+}
+
+.pw-activity-card h3 {
+    margin: 22px 0 12px;
+    color: #fff;
+    font-size: 20px;
+}
+
+.pw-activity-card p {
+    color: #aab1bd;
+    font-size: 14px;
+    min-height: 105px;
+}
+
+.pw-schedule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.pw-schedule span {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: rgba(252,163,17,0.1);
+    color: #fca311;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   8. LEADERSHIP
+========================================= */
+
+.pw-leadership {
+    padding: 65px 30px;
+    border-radius: 18px;
+    background: rgba(252,163,17,0.035);
+}
+
+.pw-leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pw-leader-card {
+    padding: 30px 18px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 13px;
+    background: rgba(255,255,255,0.025);
+    transition: 0.3s ease;
+}
+
+.pw-leader-card:hover {
+    transform: translateY(-6px);
+    border-color: #fca311;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.pw-leader-avatar {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fca311, #ffb703);
+    color: #111;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.pw-leader-card h3 {
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.pw-leader-card span {
+    color: #fca311;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   9. FINAL INVITATION
+========================================= */
+
+.pw-invitation {
+    padding: 70px 25px;
+    margin: 80px 0 50px;
+    text-align: center;
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            rgba(11,14,20,0.85),
+            rgba(11,14,20,0.94)
+        ),
+        url("images/praise-worship.jpg");
+
+    background-position: center;
+    background-size: cover;
+}
+
+.pw-invitation-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.pw-invitation h2 {
+    margin: 18px 0;
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 4vw, 43px);
+}
+
+.pw-invitation p {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #aab1bd;
+}
+
+
+/* =========================================
+   10. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .pw-leadership-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .pw-purpose-grid,
+    .pw-activities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pw-intro-grid {
+        gap: 25px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .pw-page {
+        padding: 15px;
+    }
+
+    .pw-hero {
+        min-height: 480px;
+        padding: 30px 22px;
+    }
+
+    .pw-hero h1 {
+        font-size: 39px;
+    }
+
+    .pw-intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pw-intro-image {
+        height: 260px;
+    }
+
+    .pw-purpose-grid,
+    .pw-activities-grid,
+    .pw-leadership-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pw-section {
+        margin: 55px 0;
+    }
+
+    .pw-activities,
+    .pw-leadership {
+        padding: 35px 20px;
+    }
+
+    .pw-hero-actions {
+        flex-direction: column;
+    }
+
+    .pw-hero-actions .pw-btn {
+        width: 100%;
+    }
+
+    .pw-hero-indicator {
+        display: none;
+    }
+
+    .pw-scripture,
+    .pw-invitation {
+        padding: 55px 20px;
+    }
+
+    .pw-activity-card p {
+        min-height: auto;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .pw-hero h1 {
+        font-size: 33px;
+    }
+
+    .pw-leader-card {
+        padding: 25px 15px;
+    }
+
+}
