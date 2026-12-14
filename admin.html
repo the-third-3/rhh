@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" data-required-role="admin">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Ralicha Church</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="admin.css">
+    <script src="protect.js"></script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-logo">
+                <h2>RALICHA</h2>
+                <span>ADMINISTRATION</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <div class="profile-details">
+                    <h4 id="sidebarAdminName">Administrator</h4>
+                    <p>System Manager</p>
+                </div>
+            </div>
+
+            <nav class="admin-navigation" aria-label="Admin navigation">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="#dashboard" class="admin-nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#members" class="admin-nav-link" data-section="members">
+                    <i class="fas fa-users"></i>
+                    <span>Members</span>
+                </a>
+
+                <a href="#ministries" class="admin-nav-link" data-section="ministries">
+                    <i class="fas fa-hands-praying"></i>
+                    <span>Ministries</span>
+                </a>
+
+                <a href="#events" class="admin-nav-link" data-section="events">
+                    <i class="fas fa-calendar-days"></i>
+                    <span>Events</span>
+                </a>
+
+                <a href="#cells" class="admin-nav-link" data-section="cells">
+                    <i class="fas fa-people-group"></i>
+                    <span>Cell Groups</span>
+                </a>
+
+                <a href="#messages" class="admin-nav-link" data-section="messages">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                    <span class="nav-count" id="unreadBadge">0</span>
+                </a>
+
+                <p class="nav-heading">MANAGEMENT</p>
+
+                <a href="#finance" class="admin-nav-link" data-section="finance">
+                    <i class="fas fa-wallet"></i>
+                    <span>Finance</span>
+                </a>
+
+                <a href="#content" class="admin-nav-link" data-section="content">
+                    <i class="fas fa-globe"></i>
+                    <span>Website Content</span>
+                </a>
+
+                <a href="#settings" class="admin-nav-link" data-section="settings">
+                    <i class="fas fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="dashboard.html" class="admin-nav-link">
+                    <i class="fas fa-table-columns"></i>
+                    <span>Church Dashboard</span>
+                </a>
+
+                <a href="index.html" class="admin-nav-link">
+                    <i class="fas fa-house"></i>
+                    <span>Visit Website</span>
+                </a>
+
+                <button class="admin-logout" id="adminLogout" type="button">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <main class="admin-main">
+
+            <!-- TOPBAR -->
+
+            <header class="admin-topbar">
+
+                <div class="topbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2 id="topbarTitle">Dashboard Overview</h2>
+                        <p>Welcome back, <span id="welcomeUserName">Administrator</span>.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="notification-wrapper">
+                        <button class="notification-btn" id="notificationBtn" type="button" aria-label="Notifications" aria-expanded="false">
+                            <i class="fas fa-bell"></i>
+                            <span id="notificationDot" hidden></span>
+                        </button>
+
+                        <div class="notification-dropdown" id="notificationDropdown" hidden>
+                            <div class="notification-header">
+                                <strong>Notifications</strong>
+                                <button type="button" class="text-action" id="goToMessagesBtn">Open Inbox</button>
+                            </div>
+                            <div class="notification-list" id="notificationList"></div>
+                        </div>
+                    </div>
+
+                    <div class="topbar-user">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+
+                        <div>
+                            <h4 id="userName">Administrator</h4>
+                            <p>Super Admin</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= SECTION: DASHBOARD ================= -->
+
+            <section class="admin-content admin-section active" id="dashboard">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Church Overview</h1>
+                        <p>Here's what's happening in your church today.</p>
+                    </div>
+
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="currentDate">Loading date...</span>
+                    </div>
+                </div>
+
+                <!-- STATISTICS CARDS -->
+                <div class="stats-grid">
+
+                    <button type="button" class="stat-card stat-card-btn" data-jump="members">
+                        <div class="stat-icon members-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+
+                        <div>
+                            <p>Total Members</p>
+                            <h2 id="statMembers">0</h2>
+                            <span>Registered records</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="stat-card stat-card-btn" data-jump="ministries">
+                        <div class="stat-icon ministry-icon">
+                            <i class="fas fa-hands-praying"></i>
+                        </div>
+
+                        <div>
+                            <p>Active Ministries</p>
+                            <h2 id="statMinistries">0</h2>
+                            <span>Ministry departments</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="stat-card stat-card-btn" data-jump="events">
+                        <div class="stat-icon events-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <p>Upcoming Events</p>
+                            <h2 id="statEvents">0</h2>
+                            <span>Published activities</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="stat-card stat-card-btn" data-jump="messages">
+                        <div class="stat-icon messages-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+
+                        <div>
+                            <p>Pending Messages</p>
+                            <h2 id="statMessages">0</h2>
+                            <span>Unread inquiries</span>
+                        </div>
+                    </button>
+
+                </div>
+
+                <!-- LOWER DASHBOARD SECTION -->
+                <div class="dashboard-grid">
+
+                    <!-- RECENT ACTIVITY -->
+                    <div class="dashboard-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent Activity</h3>
+                                <p>Latest church &amp; admin updates</p>
+                            </div>
+
+                            <button type="button" class="text-action" id="viewAllActivityBtn">View All</button>
+                        </div>
+
+                        <div class="activity-list" id="recentActivityList"></div>
+                    </div>
+
+                    <!-- QUICK ACTIONS -->
+                    <div class="dashboard-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Quick Actions</h3>
+                                <p>Frequently used operations</p>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+                            <button type="button" class="quick-action" data-quick-action="add-member">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Add New Member</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+
+                            <button type="button" class="quick-action" data-quick-action="add-event">
+                                <i class="fas fa-calendar-plus"></i>
+                                <span>Create Event</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+
+                            <button type="button" class="quick-action" data-quick-action="manage-ministries">
+                                <i class="fas fa-hands-praying"></i>
+                                <span>Manage Ministries</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+
+                            <button type="button" class="quick-action" data-quick-action="view-messages">
+                                <i class="fas fa-envelope"></i>
+                                <span>View Messages</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= SECTION: MEMBERS ================= -->
+
+            <section class="admin-content admin-section" id="members" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1>Members Directory</h1>
+                        <p>Add, edit, search, and manage church members.</p>
+                    </div>
+
+                    <button type="button" class="admin-btn-primary" id="openAddMemberBtn">
+                        <i class="fas fa-user-plus"></i> Add Member
+                    </button>
+                </div>
+
+                <div class="dashboard-panel">
+                    <div class="panel-toolbar">
+                        <input type="search" class="admin-input" id="memberSearchInput" placeholder="Search members by name, email, or phone...">
+                        <select class="admin-select" id="memberStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Ministry</th>
+                                    <th>Cell Group</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= SECTION: MINISTRIES ================= -->
+
+            <section class="admin-content admin-section" id="ministries" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1>Ministries Management</h1>
+                        <p>Coordinate ministry departments, leaders, and schedules.</p>
+                    </div>
+
+                    <button type="button" class="admin-btn-primary" id="openAddMinistryBtn">
+                        <i class="fas fa-plus"></i> Add Ministry
+                    </button>
+                </div>
+
+                <div class="cards-grid" id="ministriesGrid"></div>
+            </section>
+
+
+            <!-- ================= SECTION: EVENTS ================= -->
+
+            <section class="admin-content admin-section" id="events" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1>Church Events</h1>
+                        <p>Events added or updated here appear directly on the public Events page.</p>
+                    </div>
+
+                    <div class="heading-actions">
+                        <a href="events.html" class="admin-btn-secondary">
+                            <i class="fas fa-arrow-up-right-from-square"></i> Preview Events Page
+                        </a>
+                        <button type="button" class="admin-btn-primary" id="openAddEventBtn">
+                            <i class="fas fa-calendar-plus"></i> Create Event
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel">
+                    <div class="panel-toolbar">
+                        <input type="search" class="admin-input" id="eventAdminSearch" placeholder="Search events by title, location, or description...">
+                        <select class="admin-select" id="eventCategoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="worship">Worship</option>
+                            <option value="fellowship">Fellowship</option>
+                            <option value="outreach">Outreach</option>
+                            <option value="growth">Growth</option>
+                        </select>
+                    </div>
+
+                    <div class="cards-grid" id="adminEventsGrid"></div>
+                </div>
+            </section>
+
+
+            <!-- ================= SECTION: CELL GROUPS ================= -->
+
+            <section class="admin-content admin-section" id="cells" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1>Cell Groups</h1>
+                        <p>Manage home fellowships, group leaders, and meeting times.</p>
+                    </div>
+
+                    <button type="button" class="admin-btn-primary" id="openAddCellBtn">
+                        <i class="fas fa-plus"></i> Add Cell Group
+                    </button>
+                </div>
+
+                <div class="cards-grid" id="cellsGrid"></div>
+            </section>
+
+
+            <!-- ================= SECTION: MESSAGES ================= -->
+
+            <section class="admin-content admin-section" id="messages" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1>Visitor &amp; Member Messages</h1>
+                        <p>Review inquiries submitted from the Contact page and track responses.</p>
+                    </div>
+
+                    <div class="panel-toolbar compact">
+                        <select class="admin-select" id="messageStatusFilter">
+                            <option value="all">All Messages</option>
+                            <option value="unread">Unread Only</option>
+                            <option value="read">Read / Replied</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="messages-list" id="adminMessagesList"></div>
+            </section>
+
+
+            <!-- ================= SECTION: FINANCE ================= -->
+
+            <section class="admin-content admin-section" id="finance" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1>Finance &amp; Giving</h1>
+                        <p>Record tithes, offerings, donations, and church expenses.</p>
+                    </div>
+
+                    <button type="button" class="admin-btn-primary" id="openAddFinanceBtn">
+                        <i class="fas fa-plus"></i> Record Transaction
+                    </button>
+                </div>
+
+                <div class="stats-grid finance-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon messages-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div>
+                            <p>Total Income</p>
+                            <h2 id="financeIncomeTotal">KES 0</h2>
+                            <span>Tithes, offerings &amp; gifts</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon events-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div>
+                            <p>Total Expenses</p>
+                            <h2 id="financeExpenseTotal">KES 0</h2>
+                            <span>Operations &amp; outreach</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon members-icon">
+                            <i class="fas fa-scale-balanced"></i>
+                        </div>
+                        <div>
+                            <p>Net Balance</p>
+                            <h2 id="financeBalanceTotal">KES 0</h2>
+                            <span>Current recorded balance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel">
+                    <div class="panel-toolbar">
+                        <select class="admin-select" id="financeTypeFilter">
+                            <option value="all">All Entries</option>
+                            <option value="Income">Income Only</option>
+                            <option value="Expense">Expenses Only</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="financeTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= SECTION: WEBSITE CONTENT ================= -->
+
+            <section class="admin-content admin-section" id="content" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1>Website Content</h1>
+                        <p>Update church announcements shown on the Church Dashboard.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel">
+                    <form id="websiteContentForm" class="admin-form">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="contentServiceSummary">Sunday Service Times</label>
+                                <input type="text" id="contentServiceSummary" class="admin-input" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="contentScripture">Featured Scripture</label>
+                                <input type="text" id="contentScripture" class="admin-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="contentAnnouncement">Dashboard Announcement / Reminder</label>
+                            <textarea id="contentAnnouncement" class="admin-textarea" rows="4" required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="admin-btn-primary">
+                                <i class="fas fa-floppy-disk"></i> Save Website Content
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+
+            <!-- ================= SECTION: SETTINGS ================= -->
+
+            <section class="admin-content admin-section" id="settings" hidden>
+                <div class="page-heading">
+                    <div>
+                        <h1>System Settings</h1>
+                        <p>Manage church contact details and demo workspace data.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Church Contact Settings</h3>
+                                <p>Used for contact routing and administrative info</p>
+                            </div>
+                        </div>
+
+                        <form id="settingsForm" class="admin-form">
+                            <div class="form-field">
+                                <label for="settingChurchName">Church Name</label>
+                                <input type="text" id="settingChurchName" class="admin-input" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="settingChurchEmail">Official Email</label>
+                                <input type="email" id="settingChurchEmail" class="admin-input" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="settingChurchPhone">Official Phone</label>
+                                <input type="text" id="settingChurchPhone" class="admin-input" required>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="admin-btn-primary">
+                                    <i class="fas fa-check"></i> Save Settings
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="dashboard-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Demo Workspace Controls</h3>
+                                <p>Restore sample church data stored in this browser</p>
+                            </div>
+                        </div>
+
+                        <p class="settings-note">
+                            Changes you make in this admin window (events, members, ministries, cell groups, messages, finance, and content) are saved in <code>localStorage</code> so they persist across refreshes and sync with the Events, Contact, and Dashboard pages.
+                        </p>
+
+                        <button type="button" class="admin-btn-danger" id="resetDemoDataBtn">
+                            <i class="fas fa-rotate-left"></i> Reset Demo Data to Defaults
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="admin-footer admin-footer-wrap">
+                <p>&copy; <span id="currentYear"></span> RALICHA Church. All Rights Reserved.</p>
+                <p>Serving God. Serving People.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= REUSABLE MODAL ================= -->
+
+    <div class="admin-modal-backdrop" id="adminModal" hidden>
+        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="admin-modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="admin-modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+
+    <!-- ================= TOAST ================= -->
+
+    <div class="admin-toast" id="adminToast" role="status" aria-live="polite" hidden></div>
+
+
+    <!-- Dashboard JavaScri pt -->
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="protect.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
