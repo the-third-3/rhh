@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RALICHA CHURCH | Authentication</title>
+
+    <link rel="stylesheet" href="auth.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <!-- Branding section -->
+        <div class="auth-brand">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">R</span>
+                <span>RALICHA <small>CHURCH</small></span>
+            </a>
+
+            <div class="brand-content">
+                <p class="eyebrow">WELCOME TO RALICHA</p>
+
+                <h1>Growing in<br>
+                    <span>Faith & Purpose.</span>
+                </h1>
+
+                <p class="brand-description">
+                    A place to worship, connect, serve, and grow together
+                    in the love of Christ.
+                </p>
+            </div>
+
+            <div class="brand-footer">
+                <p>“For we walk by faith, not by sight.”</p>
+                <span>2 Corinthians 5:7</span>
+            </div>
+        </div>
+
+
+        <!-- Authentication section -->
+        <div class="auth-panel">
+
+            <div class="auth-top">
+                <a href="index.html" class="back-link">
+                    <span>←</span> Back to Home
+                </a>
+
+                <div class="mobile-logo">
+                    <span class="logo-icon">R</span>
+                    <span>RALICHA CHURCH</span>
+                </div>
+            </div>
+
+
+            <div class="auth-card">
+
+                <!-- Form switcher -->
+                <div class="auth-switch">
+                    <button type="button"
+                            class="switch-btn active"
+                            id="loginSwitch">
+                        Login
+                    </button>
+
+                    <button type="button"
+                            class="switch-btn"
+                            id="registerSwitch">
+                        Create Account
+                    </button>
+                </div>
+
+
+                <!-- Login form -->
+                <form id="loginForm" class="auth-form">
+
+                    <div class="form-heading">
+                        <h2>Welcome back</h2>
+                        <p id="loginSubtitle">Sign in to continue to your account.</p>
+                    </div>
+
+                    <div class="role-switch" role="group" aria-label="Sign in as">
+                        <button type="button"
+                                class="role-btn active"
+                                data-role="user"
+                                id="roleUserBtn"
+                                aria-pressed="true">
+                            User
+                        </button>
+
+                        <button type="button"
+                                class="role-btn"
+                                data-role="admin"
+                                id="roleAdminBtn"
+                                aria-pressed="false">
+                            Admin
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="loginRole" value="user">
+
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+
+                        <input type="email"
+                               id="loginEmail"
+                               name="email"
+                               placeholder="you@example.com"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+
+                        <div class="password-field">
+                            <input type="password"
+                                   id="loginPassword"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    data-target="loginPassword"
+                                    aria-label="Show password">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="form-options">
+                        <label class="remember-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+
+                        <button type="button"
+                                class="forgot-link"
+                                id="forgotPassword">
+                            Forgot password?
+                        </button>
+                    </div>
+
+
+                    <button type="submit" class="submit-btn">
+                        Sign In <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="loginMessage"
+                       aria-live="polite"></p>
+
+                    <p class="switch-text" id="loginRegisterPrompt">
+                        Don't have an account?
+                        <button type="button" id="goRegister">
+                            Create one
+                        </button>
+                    </p>
+
+                </form>
+
+
+                <!-- Registration form -->
+                <form id="registerForm" class="auth-form hidden">
+
+                    <div class="form-heading">
+                        <h2>Create an account</h2>
+                        <p>Join the RALICHA Church community.</p>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+
+                        <input type="text"
+                               id="registerName"
+                               name="name"
+                               placeholder="Your full name"
+                               autocomplete="name"
+                               minlength="2"
+                               required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+
+                        <input type="email"
+                               id="registerEmail"
+                               name="email"
+                               placeholder="you@example.com"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="registerPassword">Create Password</label>
+
+                        <div class="password-field">
+                            <input type="password"
+                                   id="registerPassword"
+                                   name="password"
+                                   placeholder="At least 8 characters"
+                                   autocomplete="new-password"
+                                   minlength="8"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    data-target="registerPassword"
+                                    aria-label="Show password">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="password-field">
+                            <input type="password"
+                                   id="confirmPassword"
+                                   name="confirmPassword"
+                                   placeholder="Repeat your password"
+                                   autocomplete="new-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    data-target="confirmPassword"
+                                    aria-label="Show password">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <button type="submit" class="submit-btn">
+                        Create Account <span>→</span>
+                    </button>
+
+                    <p class="form-message" id="registerMessage"
+                       aria-live="polite"></p>
+
+                    <p class="switch-text">
+                        Already have an account?
+                        <button type="button" id="goLogin">
+                            Sign in
+                        </button>
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <div class="auth-bottom">
+                <p>© <span id="currentYear"></span> RALICHA CHURCH</p>
+                <p>Built with faith and purpose.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>
