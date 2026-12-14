@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ralicha Church</title>
+
+    <link rel="stylesheet" href="Ralicha.css">
+    <link rel="stylesheet" href="Women.css">
+
+    <script src="Ralicha.js" defer></script>
+</head>
+
+<body class="women-page">
+
+    <!-- TOP NAVIGATION BAR -->
+     <nav id="sidebar" class="menu-collapsed">
+
+        <ul>
+
+            <!-- LOGO -->
+            <li>
+                <span id="logo">RALICHA CHURCH</span>
+            </li>
+
+            <!-- HOME -->
+            <li>
+                <a href="index.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Z"/>
+                    </svg>
+                    <span>Home</span>
+                </a>
+            </li>
+
+            <!-- DASHBOARD -->
+            <li>
+                <a href="dashboard.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Z"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <!-- CELL GROUPS -->
+            <li>
+                <a href="Cellgroups.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path d="M480-480q-28 0-46-21t-13-49l12-72q8-43 40.5-70.5T480-720q44 0 76.5 27.5T597-622l12 72q5 28-13 49t-46 21H411Zm-240 240v-65q0-65 66.5-105T480-450q108 0 174 40t66 105v65H240Z"/>
+                    </svg>
+                    <span>Cell Groups</span>
+                </a>
+            </li>
+
+            <!-- MINISTRIES -->
+            <li class="active">
+
+                <button type="button" onclick="toggleSubMenu(this)" class="dropdown-btn">
+
+                    <span>Ministries</span>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+                    </svg>
+
+                </button>
+
+                <ul class="sub-menu">
+                    <li><a href="Children.html">Children</a></li>
+                    <li><a href="Men.html">Men</a></li>
+                    <li class="active"><a href="Women.html">Women</a></li>
+                    <li ><a href="praiseW.html">Praise and Worship</a></li>
+                </ul>
+
+            </li>
+
+            <!-- ASSETS -->
+            <li data-admin-only>
+
+                <button type="button" onclick="toggleSubMenu(this)" class="dropdown-btn">
+
+                    <span>Assets</span>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+                    </svg>
+
+                </button>
+
+                <ul class="sub-menu">
+                    <li><a href="admin.html#finance">Finance</a></li>
+                    <li><a href="admin.html">Inventory</a></li>
+                </ul>
+
+            </li>
+
+            <li>
+    <button type="button"
+        onclick="toggleSubMenu(this)"
+        class="dropdown-btn">
+
+        <span>About Us</span>
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960">
+            <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+        </svg>
+
+    </button>
+
+    <ul class="sub-menu">
+        <li class="active">
+            <a href="about.html">Who We Are</a>
+        </li>
+
+        <li>
+            <a href="history.html">Our History</a>
+        </li>
+    </ul>
+</li>
+
+            <!-- HAMBURGER -->
+            <li class="nav-toggle-item">
+
+                <button type="button"
+                    id="navToggle"
+                    class="nav-toggle-btn"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+
+                    <svg id="hamburgerIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                        <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
+                    </svg>
+
+                </button>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+        <!-- HERO SECTION -->
+        <section class="women-hero">
+
+            <div class="women-hero-overlay"></div>
+
+            <div class="women-hero-content">
+
+                <span class="women-eyebrow">
+                    RALICHA PEFA CHURCH
+                </span>
+
+                <h1>Women Ministry</h1>
+
+                <p>
+                    Empowering women in faith, strengthening
+                    fellowship and serving God together.
+                </p>
+
+                <a href="#women-about" class="women-btn">
+                    Discover Our Ministry
+                </a>
+
+            </div>
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="women-section" id="women-about">
+
+            <div class="women-section-heading">
+                <span>WHO WE ARE</span>
+                <h2>Women Growing Together in Christ</h2>
+            </div>
+
+            <div class="women-intro-grid">
+
+                <div class="women-intro-text">
+
+                    <h3>Faith, Fellowship and Service</h3>
+
+                    <p>
+                        The Women Ministry of Ralicha PEFA Church
+                        brings together women in fellowship,
+                        prayer, spiritual growth and service to God.
+                    </p>
+
+                    <p>
+                        The ministry provides opportunities for
+                        women to encourage one another, strengthen
+                        their faith and participate actively in
+                        the development and activities of the church.
+                    </p>
+
+                    <p>
+                        Through prayer meetings, fellowship,
+                        welfare initiatives and church development
+                        activities, the women contribute to the
+                        spiritual and social well-being of the
+                        church community.
+                    </p>
+
+                </div>
+
+                <div class="women-scripture-card">
+
+                    <span>OUR FOUNDATION</span>
+
+                    <h3>
+                        "Strength and honour are her clothing;
+                        and she shall rejoice in time to come."
+                    </h3>
+
+                    <p>Proverbs 31:25 (KJV)</p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PURPOSE -->
+        <section class="women-purpose">
+
+            <div class="women-section-heading">
+                <span>OUR PURPOSE</span>
+                <h2>What We Strive to Achieve</h2>
+            </div>
+
+            <div class="women-purpose-grid">
+
+                <article class="women-purpose-card">
+                    <span>01</span>
+                    <h3>Spiritual Growth</h3>
+                    <p>
+                        Encouraging women to grow in faith,
+                        prayer and understanding of God's Word.
+                    </p>
+                </article>
+
+                <article class="women-purpose-card">
+                    <span>02</span>
+                    <h3>Fellowship and Unity</h3>
+                    <p>
+                        Promoting love, unity, encouragement
+                        and meaningful relationships among women.
+                    </p>
+                </article>
+
+                <article class="women-purpose-card">
+                    <span>03</span>
+                    <h3>Service to God</h3>
+                    <p>
+                        Encouraging active participation in
+                        church programmes and development initiatives.
+                    </p>
+                </article>
+
+                <article class="women-purpose-card">
+                    <span>04</span>
+                    <h3>Welfare and Support</h3>
+                    <p>
+                        Supporting one another through care,
+                        encouragement and practical assistance.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ACTIVITIES -->
+        <section class="women-section">
+
+            <div class="women-section-heading">
+                <span>OUR INVOLVEMENT</span>
+                <h2>Activities and Programmes</h2>
+                <p>
+                    The women actively participate in various
+                    programmes that strengthen fellowship
+                    and support the church.
+                </p>
+            </div>
+
+            <div class="women-activities-grid">
+
+                <article class="women-activity-card">
+                    <span>01</span>
+                    <h3>Prayer Meetings</h3>
+                    <p>
+                        Holding regular Saturday prayer meetings
+                        at 2:00 PM to encourage prayer, fellowship
+                        and spiritual growth.
+                    </p>
+                </article>
+
+                <article class="women-activity-card">
+                    <span>02</span>
+                    <h3>Pastoral Fellowship</h3>
+                    <p>
+                        Organising a pastoral lunch every Sunday
+                        as part of the ministry's support and
+                        fellowship activities.
+                    </p>
+                </article>
+
+                <article class="women-activity-card">
+                    <span>03</span>
+                    <h3>Church Development</h3>
+                    <p>
+                        Contributing to church improvement
+                        initiatives, including the provision
+                        of glass windows and wall curtains.
+                    </p>
+                </article>
+
+                <article class="women-activity-card">
+                    <span>04</span>
+                    <h3>Welfare and Support</h3>
+                    <p>
+                        Promoting care and support among members
+                        through fellowship and practical assistance.
+                    </p>
+                </article>
+
+                <article class="women-activity-card">
+                    <span>05</span>
+                    <h3>Church Equipment</h3>
+                    <p>
+                        Supporting the provision of utensils
+                        and a gas cooker for church use.
+                    </p>
+                </article>
+
+                <article class="women-activity-card">
+                    <span>06</span>
+                    <h3>Leadership Seminars</h3>
+                    <p>
+                        Participating in seminars to strengthen
+                        leadership, ministry skills and service.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- LEADERSHIP -->
+        <section class="women-leadership">
+
+            <div class="women-section-heading">
+                <span>OUR LEADERSHIP</span>
+                <h2>Women Ministry Leadership Team</h2>
+                <p>
+                    The ministry is coordinated by a team
+                    entrusted with leadership and service.
+                </p>
+            </div>
+
+            <div class="women-leadership-grid">
+
+                <article class="women-leader-card">
+                    <div class="women-leader-avatar">JW</div>
+                    <h3>Jane Were</h3>
+                    <p>Chairperson</p>
+                </article>
+
+                <article class="women-leader-card">
+                    <div class="women-leader-avatar">FO</div>
+                    <h3>Florence Onyango</h3>
+                    <p>Assistant Chairperson</p>
+                </article>
+
+                <article class="women-leader-card">
+                    <div class="women-leader-avatar">GO</div>
+                    <h3>Grace Onyango</h3>
+                    <p>Secretary</p>
+                </article>
+
+                <article class="women-leader-card">
+                    <div class="women-leader-avatar">MO</div>
+                    <h3>Millicent Odongo</h3>
+                    <p>Assistant Secretary</p>
+                </article>
+
+                <article class="women-leader-card">
+                    <div class="women-leader-avatar">CO</div>
+                    <h3>Consalata Odira</h3>
+                    <p>Treasurer</p>
+                </article>
+
+                <article class="women-leader-card">
+                    <div class="women-leader-avatar">RO</div>
+                    <h3>Rose Ogwela</h3>
+                    <p>Coordinator</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- MEETING INFORMATION -->
+        <section class="women-meetings">
+
+            <div class="women-meeting-content">
+
+                <div>
+                    <span>FELLOWSHIP AND PRAYER</span>
+                    <h2>Come Together in Prayer</h2>
+
+                    <p>
+                        The Women Ministry holds its regular
+                        prayer meetings every Saturday.
+                        Members are encouraged to participate
+                        and grow together in faith.
+                    </p>
+                </div>
+
+                <div class="women-meeting-time">
+                    <span>WEEKLY PRAYER MEETING</span>
+                    <strong>Saturday</strong>
+                    <h3>2:00 PM</h3>
+                    <p>Ralicha PEFA Church</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section class="women-invitation">
+
+            <span>UNITED IN FAITH AND SERVICE</span>
+
+            <h2>Growing Together. Serving Together.</h2>
+
+            <p>
+                Every woman has a place and a contribution
+                to make in the work of God. Join us as we
+                strengthen one another and serve faithfully.
+            </p>
+
+            <a href="Contact.html" class="women-btn">
+                Contact the Church
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- BOTTOM FOOTER NAVIGATION -->
+    <footer class="bottom-bar">
+        <a href="about.html">About</a>
+        <a href="Contact.html">Contact</a>
+        <a href="events.html">Events</a>
+    </footer>
+
+</body>
+</html>

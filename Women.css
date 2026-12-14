@@ -1,0 +1,509 @@
+
+/* =========================================
+   RALICHA CHURCH - WOMEN MINISTRY
+========================================= */
+
+.women-page {
+    background: #0b0e14;
+    color: #f5f5f5;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+.women-page main {
+    width: 100%;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.women-hero {
+    min-height: 520px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+
+    background:
+        linear-gradient(rgba(5, 9, 17, 0.78), rgba(5, 9, 17, 0.92)),
+        url("images/women-ministry.jpg") center/cover no-repeat;
+}
+
+.women-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        120deg,
+        rgba(252, 163, 17, 0.12),
+        transparent 60%
+    );
+}
+
+.women-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+}
+
+.women-eyebrow,
+.women-section-heading span,
+.women-meeting-content > div > span,
+.women-invitation > span {
+    display: inline-block;
+    color: #fca311;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.women-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 68px);
+    color: #ffffff;
+    margin: 10px 0 20px;
+}
+
+.women-hero p {
+    color: #d2d2d2;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+/* BUTTON */
+
+.women-btn {
+    display: inline-block;
+    background: #fca311;
+    color: #111111;
+    padding: 14px 27px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.women-btn:hover {
+    background: #ffb703;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   GENERAL SECTION STYLING
+========================================= */
+
+.women-section,
+.women-purpose,
+.women-leadership {
+    padding: 85px 7%;
+}
+
+.women-section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 50px;
+}
+
+.women-section-heading h2 {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 40px);
+    margin: 0 0 15px;
+}
+
+.women-section-heading p {
+    color: #b8b8b8;
+    line-height: 1.7;
+}
+
+.women-section-heading::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: #fca311;
+    margin: 20px auto 0;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.women-intro-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: center;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.women-intro-text h3 {
+    font-size: 25px;
+    color: #fca311;
+    margin-bottom: 20px;
+}
+
+.women-intro-text p {
+    color: #c4c4c4;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.women-scripture-card {
+    padding: 40px 30px;
+    background: linear-gradient(145deg, #171d29, #10151f);
+    border: 1px solid rgba(252, 163, 17, 0.25);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.women-scripture-card span {
+    color: #fca311;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.women-scripture-card h3 {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.6;
+    margin: 25px 0;
+}
+
+.women-scripture-card p {
+    color: #fca311;
+    font-weight: 600;
+}
+
+/* =========================================
+   PURPOSE SECTION
+========================================= */
+
+.women-purpose {
+    background: #101621;
+}
+
+.women-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.women-purpose-card {
+    background: #171f2d;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 30px 25px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.women-purpose-card:hover {
+    transform: translateY(-7px);
+    border-color: #fca311;
+}
+
+.women-purpose-card > span {
+    display: block;
+    color: #fca311;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.women-purpose-card h3 {
+    color: #ffffff;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.women-purpose-card p {
+    color: #b8c0cc;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   ACTIVITIES SECTION
+========================================= */
+
+.women-activities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.women-activity-card {
+    background: #141b27;
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 3px solid #fca311;
+    transition: 0.3s ease;
+}
+
+.women-activity-card:hover {
+    background: #1b2534;
+    transform: translateY(-5px);
+}
+
+.women-activity-card > span {
+    display: block;
+    color: #fca311;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.women-activity-card h3 {
+    color: #fca311;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.women-activity-card p {
+    color: #c0c5ce;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   LEADERSHIP SECTION
+========================================= */
+
+.women-leadership {
+    background: #101621;
+}
+
+.women-leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.women-leader-card {
+    background: #171f2d;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 35px 20px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.women-leader-card:hover {
+    transform: translateY(-7px);
+    border-color: #fca311;
+}
+
+.women-leader-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #fca311, #d88900);
+    color: #111111;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.women-leader-card h3 {
+    color: #ffffff;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.women-leader-card p {
+    color: #fca311;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================
+   MEETING INFORMATION
+========================================= */
+
+.women-meetings {
+    padding: 85px 7%;
+}
+
+.women-meeting-content {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.women-meeting-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.women-meeting-content > div > p {
+    color: #c0c5ce;
+    line-height: 1.9;
+}
+
+.women-meeting-time {
+    background: linear-gradient(145deg, #171f2d, #10151f);
+    border: 1px solid rgba(252, 163, 17, 0.3);
+    border-radius: 14px;
+    padding: 35px;
+    text-align: center;
+}
+
+.women-meeting-time span {
+    color: #fca311;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.women-meeting-time strong {
+    display: block;
+    color: #ffffff;
+    font-size: 30px;
+    margin: 20px 0 5px;
+}
+
+.women-meeting-time h3 {
+    color: #fca311;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.women-meeting-time p {
+    color: #b8c0cc;
+}
+
+/* =========================================
+   CALL TO ACTION
+========================================= */
+
+.women-invitation {
+    text-align: center;
+    padding: 90px 20px;
+
+    background:
+        linear-gradient(rgba(5, 9, 17, 0.88), rgba(5, 9, 17, 0.94)),
+        url("images/women-ministry.jpg") center/cover no-repeat;
+}
+
+.women-invitation h2 {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 40px);
+    max-width: 750px;
+    margin: 10px auto 20px;
+}
+
+.women-invitation p {
+    color: #c4c4c4;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .women-purpose-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .women-activities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .women-leadership-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .women-hero {
+        min-height: 430px;
+    }
+
+    .women-section,
+    .women-purpose,
+    .women-leadership,
+    .women-meetings {
+        padding: 65px 6%;
+    }
+
+    .women-intro-grid,
+    .women-meeting-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .women-purpose-grid,
+    .women-activities-grid,
+    .women-leadership-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .women-hero {
+        min-height: 390px;
+        padding: 60px 18px;
+    }
+
+    .women-hero p {
+        font-size: 15px;
+    }
+
+    .women-section,
+    .women-purpose,
+    .women-leadership,
+    .women-meetings {
+        padding: 55px 20px;
+    }
+
+    .women-scripture-card {
+        padding: 30px 20px;
+    }
+
+    .women-purpose-card,
+    .women-activity-card {
+        padding: 25px 20px;
+    }
+
+    .women-meeting-time {
+        padding: 30px 20px;
+    }
+
+    .women-invitation {
+        padding: 65px 20px;
+    }
+}
