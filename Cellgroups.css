@@ -1,0 +1,396 @@
+
+/* =========================================
+   RALICHA PEFA CHURCH - CELL GROUPS PAGE
+========================================= */
+
+.cell-page {
+    --cell-gold: #fca311;
+    --cell-gold-light: #ffb703;
+    --cell-bg: #0b0e14;
+    --cell-card: #111722;
+    --cell-text: #f1f5f9;
+    --cell-muted: #94a3b8;
+
+    color: var(--cell-text);
+    background: var(--cell-bg);
+    overflow: hidden;
+}
+
+
+/* =========================================
+   GENERAL SECTION STYLING
+========================================= */
+
+.cell-page section {
+    padding: 90px 8%;
+}
+
+.cell-eyebrow {
+    display: inline-block;
+    color: var(--cell-gold);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.cell-section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.cell-section-heading h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin: 0 0 15px;
+}
+
+.cell-section-heading p {
+    color: var(--cell-muted);
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.cell-hero {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(5, 9, 17, 0.83),
+            rgba(5, 9, 17, 0.91)
+        ),
+        url("images/youth-growth.jpg");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border-bottom: 1px solid rgba(252, 163, 17, 0.15);
+}
+
+.cell-hero-content {
+    max-width: 850px;
+    padding: 30px 15px;
+}
+
+.cell-hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 1.15;
+    margin: 10px 0 20px;
+}
+
+.cell-hero h1 span {
+    color: var(--cell-gold);
+}
+
+.cell-hero p {
+    max-width: 650px;
+    margin: 0 auto 32px;
+    color: #cbd5e1;
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.cell-btn {
+    display: inline-block;
+    padding: 13px 27px;
+    background: var(--cell-gold);
+    color: #111 !important;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.cell-btn:hover {
+    background: var(--cell-gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(252, 163, 17, 0.2);
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.cell-intro {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+.cell-intro .cell-section-heading {
+    margin-bottom: 25px;
+}
+
+.cell-intro > p {
+    max-width: 850px;
+    margin: auto;
+    color: var(--cell-muted);
+    line-height: 2;
+    font-size: 1.02rem;
+}
+
+
+/* =========================================
+   CELL GROUP CARDS
+========================================= */
+
+.cell-groups-section {
+    background: #0e131c;
+}
+
+.cell-groups-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.cell-card {
+    position: relative;
+    background: var(--cell-card);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 32px;
+    transition: 0.35s ease;
+}
+
+.cell-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(252, 163, 17, 0.55);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.cell-card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(252, 163, 17, 0.12);
+    border: 1px solid rgba(252, 163, 17, 0.3);
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.cell-card-icon span {
+    color: var(--cell-gold);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.cell-card h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.8rem;
+    color: var(--cell-gold);
+    margin: 0 0 14px;
+}
+
+.cell-card > p {
+    color: var(--cell-muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.cell-card .cell-location {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    margin-bottom: 15px;
+}
+
+.cell-card-details {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+.cell-card-details p {
+    color: var(--cell-muted);
+    font-size: 0.92rem;
+    margin: 10px 0;
+}
+
+.cell-card-details strong {
+    color: #e2e8f0;
+}
+
+
+/* =========================================
+   PURPOSE SECTION
+========================================= */
+
+.cell-purpose {
+    background: var(--cell-bg);
+}
+
+.cell-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.cell-purpose-item {
+    padding: 28px 22px;
+    background: var(--cell-card);
+    border-radius: 12px;
+    border-bottom: 3px solid var(--cell-gold);
+    transition: 0.3s ease;
+}
+
+.cell-purpose-item:hover {
+    transform: translateY(-5px);
+    background: #172131;
+}
+
+.cell-purpose-item h3 {
+    color: var(--cell-gold);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.cell-purpose-item p {
+    color: var(--cell-muted);
+    font-size: 0.94rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   SUMMARY SECTION
+========================================= */
+
+.cell-summary {
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(11, 14, 20, 0.94),
+            rgba(11, 14, 20, 0.96)
+        ),
+        url("images/youth-growth.jpg") center/cover;
+}
+
+.cell-summary h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 5px 0 40px;
+}
+
+.cell-summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 850px;
+    margin: auto;
+    gap: 25px;
+}
+
+.cell-summary-stats > div {
+    padding: 25px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+}
+
+.cell-summary-stats h3 {
+    color: var(--cell-gold);
+    font-size: 2rem;
+    margin: 0 0 10px;
+}
+
+.cell-summary-stats p {
+    color: var(--cell-muted);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.cell-summary-note {
+    color: var(--cell-muted);
+    font-size: 0.82rem;
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   FINAL INVITATION
+========================================= */
+
+.cell-invitation {
+    text-align: center;
+    background: #101722;
+}
+
+.cell-invitation h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin: 0 0 18px;
+}
+
+.cell-invitation p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: var(--cell-muted);
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .cell-purpose-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cell-page section {
+        padding: 75px 6%;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .cell-groups-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cell-purpose-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cell-summary-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .cell-page section {
+        padding: 60px 5%;
+    }
+
+    .cell-hero {
+        min-height: 420px;
+    }
+
+    .cell-card {
+        padding: 25px;
+    }
+
+}

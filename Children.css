@@ -1,0 +1,430 @@
+
+/* =========================================
+   RALICHA CHURCH - CHILDREN MINISTRY
+========================================= */
+
+.children-page {
+    background: #0b0e14;
+    color: #f5f5f5;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+.children-page main {
+    width: 100%;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.children-hero {
+    min-height: 520px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background:
+        linear-gradient(rgba(5, 9, 17, 0.75), rgba(5, 9, 17, 0.9)),
+        url("images/children-ministry.jpg") center/cover no-repeat;
+}
+
+.children-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        rgba(252, 163, 17, 0.12),
+        transparent 60%
+    );
+}
+
+.children-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+}
+
+.children-eyebrow,
+.children-section-heading span,
+.children-involvement > span {
+    display: inline-block;
+    color: #fca311;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.children-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 68px);
+    color: #ffffff;
+    margin: 10px 0 20px;
+}
+
+.children-hero p {
+    color: #d2d2d2;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+/* BUTTON */
+
+.children-btn {
+    display: inline-block;
+    background: #fca311;
+    color: #111111;
+    padding: 14px 27px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.children-btn:hover {
+    background: #ffb703;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   GENERAL SECTION STYLING
+========================================= */
+
+.children-section,
+.children-purpose,
+.children-teachers {
+    padding: 85px 7%;
+}
+
+.children-section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 50px;
+}
+
+.children-section-heading h2 {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 40px);
+    margin: 0 0 15px;
+}
+
+.children-section-heading p {
+    color: #b8b8b8;
+    line-height: 1.7;
+}
+
+.children-section-heading::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: #fca311;
+    margin: 20px auto 0;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.children-intro {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: center;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.children-intro-text h3 {
+    font-size: 25px;
+    color: #fca311;
+    margin-bottom: 20px;
+}
+
+.children-intro-text p {
+    color: #c4c4c4;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.children-scripture-card {
+    padding: 40px 30px;
+    background: linear-gradient(145deg, #171d29, #10151f);
+    border: 1px solid rgba(252, 163, 17, 0.25);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.children-scripture-card span {
+    color: #fca311;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.children-scripture-card h3 {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.6;
+    margin: 25px 0;
+}
+
+.children-scripture-card p {
+    color: #fca311;
+    font-weight: 600;
+}
+
+/* =========================================
+   PURPOSE SECTION
+========================================= */
+
+.children-purpose {
+    background: #101621;
+}
+
+.children-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.children-purpose-card {
+    background: #171f2d;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 30px 25px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.children-purpose-card:hover {
+    transform: translateY(-7px);
+    border-color: #fca311;
+}
+
+.children-card-number {
+    color: #fca311;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.children-purpose-card h3 {
+    color: #ffffff;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.children-purpose-card p {
+    color: #b8c0cc;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   ACTIVITIES SECTION
+========================================= */
+
+.children-activities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.children-activity-card {
+    background: #141b27;
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 3px solid #fca311;
+    transition: 0.3s ease;
+}
+
+.children-activity-card:hover {
+    background: #1b2534;
+    transform: translateY(-5px);
+}
+
+.children-activity-card h3 {
+    color: #fca311;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.children-activity-card p {
+    color: #c0c5ce;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   TEACHERS SECTION
+========================================= */
+
+.children-teachers {
+    background: #101621;
+}
+
+.children-teachers-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    max-width: 1000px;
+    margin: auto;
+    align-items: stretch;
+}
+
+.children-teachers-highlight {
+    background: #171f2d;
+    border-radius: 12px;
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.children-teachers-highlight h3 {
+    color: #fca311;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.children-teachers-highlight p {
+    color: #c0c5ce;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.children-teachers-stat {
+    background: linear-gradient(145deg, #fca311, #d88900);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+    color: #111111;
+}
+
+.children-teachers-stat strong {
+    font-size: 65px;
+    font-weight: 800;
+}
+
+.children-teachers-stat span {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* =========================================
+   INVOLVEMENT / CALL TO ACTION
+========================================= */
+
+.children-involvement {
+    text-align: center;
+    padding: 90px 20px;
+    background:
+        linear-gradient(rgba(5, 9, 17, 0.88), rgba(5, 9, 17, 0.94)),
+        url("images/children-ministry.jpg") center/cover no-repeat;
+}
+
+.children-involvement h2 {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 40px);
+    max-width: 750px;
+    margin: 10px auto 20px;
+}
+
+.children-involvement p {
+    color: #c4c4c4;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .children-purpose-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .children-activities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .children-hero {
+        min-height: 430px;
+    }
+
+    .children-section,
+    .children-purpose,
+    .children-teachers {
+        padding: 65px 6%;
+    }
+
+    .children-intro {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .children-purpose-grid,
+    .children-activities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .children-teachers-content {
+        grid-template-columns: 1fr;
+    }
+
+    .children-teachers-stat {
+        min-height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .children-hero {
+        min-height: 390px;
+        padding: 60px 18px;
+    }
+
+    .children-hero p {
+        font-size: 15px;
+    }
+
+    .children-section,
+    .children-purpose,
+    .children-teachers {
+        padding: 55px 20px;
+    }
+
+    .children-scripture-card {
+        padding: 30px 20px;
+    }
+
+    .children-purpose-card,
+    .children-activity-card {
+        padding: 25px 20px;
+    }
+
+    .children-involvement {
+        padding: 65px 20px;
+    }
+}

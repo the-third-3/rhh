@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ralicha Church</title>
+
+    <link rel="stylesheet" href="Ralicha.css">
+    <link rel="stylesheet" href="Cellgroups.css">
+
+    <script src="Ralicha.js" defer></script>
+</head>
+
+<body>
+    
+
+    <!-- TOP NAVIGATION BAR -->
+    
+<!-- TOP NAVIGATION BAR -->
+<nav id="sidebar" class="menu-collapsed">
+
+    <ul>
+
+        <!-- LOGO -->
+        <li>
+            <span id="logo">RALICHA CHURCH</span>
+        </li>
+
+
+        <!-- HOME -->
+        <li>
+            <a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Z"/>
+                </svg>
+                <span>Home</span>
+            </a>
+        </li>
+
+
+        <!-- DASHBOARD -->
+        <li>
+            <a href="dashboard.html">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Z"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+
+        <!-- CELL GROUPS -->
+        <li class="active">
+            <a href="Cellgroups.html">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M480-480q-28 0-46-21t-13-49l12-72q8-43 40.5-70.5T480-720q44 0 76.5 27.5T597-622l12 72q5 28-13 49t-46 21H411Zm-240 240v-65q0-65 66.5-105T480-450q108 0 174 40t66 105v65H240Z"/>
+                </svg>
+                <span>Cell Groups</span>
+            </a>
+        </li>
+
+
+        <!-- MINISTRIES DROPDOWN -->
+        <li>
+
+            <button type="button"
+                onclick="toggleSubMenu(this)"
+                class="dropdown-btn">
+
+                <span>Ministries</span>
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+                </svg>
+
+            </button>
+
+            <ul class="sub-menu">
+                <li><a href="Children.html">Children</a></li>
+                <li><a href="Men.html">Men</a></li>
+                <li><a href="Women.html">Women</a></li>
+                <li><a href="praiseW.html">Praise and Worship</a></li>
+            </ul>
+
+        </li>
+
+
+        <!-- ASSETS DROPDOWN -->
+        <li data-admin-only>
+
+            <button type="button"
+                onclick="toggleSubMenu(this)"
+                class="dropdown-btn">
+
+                <span>Assets</span>
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+                </svg>
+
+            </button>
+
+            <ul class="sub-menu">
+                <li><a href="admin.html#finance">Finance</a></li>
+                <li><a href="admin.html">Inventory</a></li>
+            </ul>
+
+        </li>
+
+        <li>
+    <button type="button"
+        onclick="toggleSubMenu(this)"
+        class="dropdown-btn">
+
+        <span>About Us</span>
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960">
+            <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+        </svg>
+
+    </button>
+
+    <ul class="sub-menu">
+        <li class="active">
+            <a href="about.html">Who We Are</a>
+        </li>
+
+        <li>
+            <a href="history.html">Our History</a>
+        </li>
+    </ul>
+</li>
+
+
+        <!-- HAMBURGER BUTTON -->
+        <li class="nav-toggle-item">
+
+            <button type="button"
+                id="navToggle"
+                class="nav-toggle-btn"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+
+                <svg id="hamburgerIcon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+
+                    <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
+
+                </svg>
+
+            </button>
+
+        </li>
+
+    </ul>
+
+</nav>
+
+
+
+    <!-- MAIN CONTENT -->
+   
+
+<main class="cell-page">
+
+    <!-- HERO SECTION -->
+    <section class="cell-hero">
+        <div class="cell-hero-content">
+            <span class="cell-eyebrow">GROWING TOGETHER IN CHRIST</span>
+
+            <h1>Our <span>Cell Groups</span></h1>
+
+            <p>
+                Growing in faith, building meaningful relationships
+                and sharing the love of Christ through fellowship.
+            </p>
+
+            <a href="#cell-groups" class="cell-btn">
+                Explore Our Groups
+            </a>
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="cell-intro">
+
+        <div class="cell-section-heading">
+            <span class="cell-eyebrow">FELLOWSHIP & DISCIPLESHIP</span>
+            <h2>Church Beyond the Sanctuary</h2>
+        </div>
+
+        <p>
+            At Ralicha PEFA Church, cell groups provide an opportunity
+            for believers to meet, pray, study God's Word and encourage
+            one another in their Christian walk.
+
+            Through these fellowships, members grow spiritually,
+            strengthen relationships and extend the love of Christ
+            into their communities.
+        </p>
+
+    </section>
+
+
+    <!-- CELL GROUPS -->
+    <section class="cell-groups-section" id="cell-groups">
+
+        <div class="cell-section-heading">
+            <span class="cell-eyebrow">OUR FELLOWSHIP NETWORK</span>
+            <h2>Meet Our Cell Groups</h2>
+            <p>
+                Four fellowship groups serving different areas
+                within our church community.
+            </p>
+        </div>
+
+
+        <div class="cell-groups-grid">
+
+            <!-- JERUSALEM -->
+            <article class="cell-card">
+
+                <div class="cell-card-icon">
+                    <span>01</span>
+                </div>
+
+                <h3>Jerusalem</h3>
+
+                <p class="cell-location">
+                    <strong>Location:</strong> Kosewe Ward
+                </p>
+
+                <p>
+                    A fellowship group serving members within
+                    Kosewe Ward, encouraging spiritual growth
+                    and unity through regular meetings.
+                </p>
+
+                <div class="cell-card-details">
+                    <p><strong>Cell Leader:</strong> Peter Otieno</p>
+                    <p><strong>Meeting Day:</strong> Saturday</p>
+                    <p><strong>Reported Membership:</strong> 10</p>
+                </div>
+
+            </article>
+
+
+            <!-- BETHEL -->
+            <article class="cell-card">
+
+                <div class="cell-card-icon">
+                    <span>02</span>
+                </div>
+
+                <h3>Bethel</h3>
+
+                <p class="cell-location">
+                    <strong>Location:</strong> Kobodo Market Centre
+                    and surrounding areas
+                </p>
+
+                <p>
+                    A fellowship bringing believers together
+                    around Kobodo Market Centre for prayer,
+                    biblical learning and Christian fellowship.
+                </p>
+
+                <div class="cell-card-details">
+                    <p><strong>Cell Leader:</strong> Rose Ogwela</p>
+                    <p><strong>Meeting Day:</strong> Saturday</p>
+                    <p><strong>Reported Membership:</strong> 15</p>
+                </div>
+
+            </article>
+
+
+            <!-- GALILEE -->
+            <article class="cell-card">
+
+                <div class="cell-card-icon">
+                    <span>03</span>
+                </div>
+
+                <h3>Galilee</h3>
+
+                <p class="cell-location">
+                    <strong>Location:</strong> Sango Area
+                </p>
+
+                <p>
+                    A community of believers in the Sango area
+                    committed to growing together in faith
+                    and supporting one another.
+                </p>
+
+                <div class="cell-card-details">
+                    <p><strong>Cell Leader:</strong> Bernard Onyango</p>
+                    <p><strong>Meeting Day:</strong> Saturday</p>
+                    <p><strong>Reported Membership:</strong> 25</p>
+                </div>
+
+            </article>
+
+
+            <!-- CANAAN -->
+            <article class="cell-card">
+
+                <div class="cell-card-icon">
+                    <span>04</span>
+                </div>
+
+                <h3>Canaan</h3>
+
+                <p class="cell-location">
+                    <strong>Location:</strong> Church area and
+                    parts of Kanjwang' Location
+                </p>
+
+                <p>
+                    A fellowship serving the church's surrounding
+                    community and parts of Kanjwang' Location
+                    through Christian fellowship and discipleship.
+                </p>
+
+                <div class="cell-card-details">
+                    <p><strong>Cell Leader:</strong> Evance Mwai</p>
+                    <p><strong>Meeting Day:</strong> Saturday</p>
+                    <p><strong>Reported Membership:</strong> 20</p>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- PURPOSE OF CELL GROUPS -->
+    <section class="cell-purpose">
+
+        <div class="cell-section-heading">
+            <span class="cell-eyebrow">WHY WE MEET</span>
+            <h2>Growing Together in Faith</h2>
+        </div>
+
+        <div class="cell-purpose-grid">
+
+            <div class="cell-purpose-item">
+                <h3>Bible Study</h3>
+                <p>
+                    Understanding and applying God's Word
+                    in our everyday lives.
+                </p>
+            </div>
+
+            <div class="cell-purpose-item">
+                <h3>Prayer</h3>
+                <p>
+                    Sharing prayer needs and seeking God
+                    together in faith.
+                </p>
+            </div>
+
+            <div class="cell-purpose-item">
+                <h3>Fellowship</h3>
+                <p>
+                    Building meaningful Christian relationships
+                    and encouraging one another.
+                </p>
+            </div>
+
+            <div class="cell-purpose-item">
+                <h3>Evangelism</h3>
+                <p>
+                    Sharing the Gospel and extending
+                    Christ's love to our communities.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEMBERSHIP SUMMARY -->
+    <section class="cell-summary">
+
+        <span class="cell-eyebrow">OUR FELLOWSHIP NETWORK</span>
+
+        <h2>Growing Together, Serving Together</h2>
+
+        <div class="cell-summary-stats">
+
+            <div>
+                <h3>4</h3>
+                <p>Cell Groups</p>
+            </div>
+
+            <div>
+                <h3>70</h3>
+                <p>Previously Reported Members</p>
+            </div>
+
+            <div>
+                <h3>Saturday</h3>
+                <p>Regular Meeting Day</p>
+            </div>
+
+        </div>
+
+        <p class="cell-summary-note">
+            Membership figures reflect previously reported records
+            and may change as the fellowship grows.
+        </p>
+
+    </section>
+
+
+    <!-- FINAL INVITATION -->
+    <section class="cell-invitation">
+
+        <h2>There Is a Place for You</h2>
+
+        <p>
+            Be part of a growing community of believers.
+            Find fellowship, grow in God's Word and walk
+            together in faith.
+        </p>
+
+        <a href="Contact.html" class="cell-btn">
+            Get in Touch
+        </a>
+
+    </section>
+
+</main>
+
+
+
+    <!-- BOTTOM FOOTER NAVIGATION -->
+    <footer class="bottom-bar">
+
+        <a href="about.html">About</a>
+        <a href="Contact.html">Contact</a>
+        <a href="events.html">Events</a>
+
+    </footer>
+
+
+</body>
+</html>
