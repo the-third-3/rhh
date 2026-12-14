@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Ralicha Church</title>
+    <link rel="stylesheet" href="Ralicha.css">
+    <script src="Ralicha.js" defer></script>
+
+    <style>
+        /* Dashboard-specific styles. The main site theme comes from ralicha.css. */
+        .dashboard-page {
+            width: min(1300px, 100%);
+            margin: 0 auto;
+            padding: 42px clamp(16px, 4vw, 48px) 150px;
+        }
+
+        .dashboard-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .dashboard-heading h1 {
+            margin: 0 0 8px;
+        }
+
+        .dashboard-heading p {
+            margin: 0;
+            opacity: .75;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        html:not(.is-admin) [data-admin-only] {
+            display: none !important;
+        }
+
+        html.is-admin .dashboard-admin-btn {
+            display: inline-flex !important;
+        }
+
+        html.is-admin .quick-link-admin,
+        html.is-admin .quick-link[data-admin-only] {
+            display: flex !important;
+        }
+
+        .dashboard-admin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: #fca311;
+            color: #0b0e14;
+            font-size: .9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .dashboard-admin-btn:hover {
+            background: #ffb703;
+            transform: translateY(-2px);
+        }
+
+        .dashboard-date {
+            padding: 10px 15px;
+            border: 1px solid rgba(252, 163, 17, .3);
+            border-radius: 12px;
+            color: #fca311;
+            background: rgba(252, 163, 17, .07);
+            font-size: .9rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .dash-card,
+        .dashboard-panel {
+            background: rgba(255, 255, 255, .045);
+            border: 1px solid rgba(255, 255, 255, .09);
+            border-radius: 18px;
+            padding: 22px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .dash-card {
+            min-height: 145px;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .dash-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(252, 163, 17, .55);
+        }
+
+        .dash-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            color: #c5cbd5;
+            font-size: .95rem;
+        }
+
+        .dash-icon {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            color: #fca311;
+            background: rgba(252, 163, 17, .12);
+            font-size: 1.2rem;
+        }
+
+        .dash-number {
+            display: block;
+            margin-top: 15px;
+            color: #fff;
+            font-size: clamp(1.8rem, 3vw, 2.3rem);
+            font-weight: 700;
+        }
+
+        .dash-note {
+            display: block;
+            margin-top: 4px;
+            color: #aab2bf;
+            font-size: .82rem;
+        }
+
+        .dashboard-lower {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+            gap: 18px;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .panel-heading h2 {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .panel-heading a,
+        .quick-link {
+            color: #fca311;
+            text-decoration: none;
+        }
+
+        .panel-heading a:hover,
+        .quick-link:hover {
+            color: #ffb703;
+            text-decoration: underline;
+        }
+
+        .event-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .event-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, .035);
+        }
+
+        .event-date {
+            flex: 0 0 52px;
+            min-height: 54px;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            border-radius: 11px;
+            color: #fca311;
+            background: rgba(252, 163, 17, .11);
+            font-weight: 700;
+        }
+
+        .event-date small {
+            color: #d2d6de;
+            font-size: .7rem;
+            font-weight: 500;
+        }
+
+        .event-details strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .event-details span {
+            color: #aab2bf;
+            font-size: .84rem;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 62px;
+            padding: 13px;
+            border: 1px solid rgba(255, 255, 255, .09);
+            border-radius: 12px;
+            color: #e8ebf0;
+            background: rgba(255, 255, 255, .035);
+            text-decoration: none;
+            transition: border-color .2s ease, background .2s ease;
+        }
+
+        .quick-link:hover {
+            border-color: rgba(252, 163, 17, .5);
+            background: rgba(252, 163, 17, .07);
+            text-decoration: none;
+        }
+
+        .quick-link-admin {
+            grid-column: 1 / -1;
+            border-color: rgba(252, 163, 17, .35);
+            background: rgba(252, 163, 17, .09);
+            font-weight: 600;
+        }
+
+        .quick-link span {
+            color: #fca311;
+            font-size: 1.15rem;
+        }
+
+        .dashboard-notice {
+            margin-top: 18px;
+            padding: 15px 17px;
+            border-left: 3px solid #fca311;
+            border-radius: 8px;
+            color: #c5cbd5;
+            background: rgba(252, 163, 17, .06);
+            font-size: .9rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1000px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .dashboard-lower {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-page {
+                padding-top: 28px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .dashboard-grid {
+                gap: 12px;
+            }
+
+            .dash-card,
+            .dashboard-panel {
+                padding: 16px;
+            }
+
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- Main navigation: keep the same structure/classes as index.html -->
+ 
+<!-- TOP NAVIGATION BAR -->
+<nav id="sidebar" class="menu-collapsed">
+
+    <ul>
+
+        <!-- LOGO -->
+        <li>
+            <span id="logo">RALICHA CHURCH</span>
+        </li>
+
+
+        <!-- HOME -->
+        <li>
+            <a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Z"/>
+                </svg>
+                <span>Home</span>
+            </a>
+        </li>
+
+
+        <!-- DASHBOARD -->
+        <li class="active">
+            <a href="dashboard.html">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Z"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+
+        <!-- CELL GROUPS -->
+        <li>
+            <a href="Cellgroups.html">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M480-480q-28 0-46-21t-13-49l12-72q8-43 40.5-70.5T480-720q44 0 76.5 27.5T597-622l12 72q5 28-13 49t-46 21H411Zm-240 240v-65q0-65 66.5-105T480-450q108 0 174 40t66 105v65H240Z"/>
+                </svg>
+                <span>Cell Groups</span>
+            </a>
+        </li>
+
+
+        <!-- MINISTRIES DROPDOWN -->
+        <li>
+
+            <button type="button"
+                onclick="toggleSubMenu(this)"
+                class="dropdown-btn">
+
+                <span>Ministries</span>
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+                </svg>
+
+            </button>
+
+            <ul class="sub-menu">
+                <li><a href="Children.html">Children</a></li>
+                <li><a href="Men.html">Men</a></li>
+                <li><a href="Women.html">Women</a></li>
+                <li><a href="praiseW.html">Praise and Worship</a></li>
+            </ul>
+
+        </li>
+
+
+        <!-- ASSETS DROPDOWN -->
+        <li data-admin-only>
+
+            <button type="button"
+                onclick="toggleSubMenu(this)"
+                class="dropdown-btn">
+
+                <span>Assets</span>
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+                    <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+                </svg>
+
+            </button>
+
+            <ul class="sub-menu">
+                <li><a href="admin.html#finance">Finance</a></li>
+                <li><a href="admin.html">Inventory</a></li>
+            </ul>
+
+        </li>
+
+
+        <li>
+    <button type="button"
+        onclick="toggleSubMenu(this)"
+        class="dropdown-btn">
+
+        <span>About Us</span>
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960">
+            <path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/>
+        </svg>
+
+    </button>
+
+    <ul class="sub-menu">
+        <li class="active">
+            <a href="about.html">Who We Are</a>
+        </li>
+
+        <li>
+            <a href="history.html">Our History</a>
+        </li>
+    </ul>
+</li>
+
+
+        <!-- HAMBURGER BUTTON -->
+        <li class="nav-toggle-item">
+
+            <button type="button"
+                id="navToggle"
+                class="nav-toggle-btn"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+
+                <svg id="hamburgerIcon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960">
+
+                    <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
+
+                </svg>
+
+            </button>
+
+        </li>
+
+    </ul>
+
+</nav>
+
+
+
+    <main class="dashboard-page">
+        <section class="dashboard-heading">
+            <div>
+                <h1>Church Dashboard</h1>
+                <p>A central overview of Ralicha Church life and activities.</p>
+            </div>
+            <div class="dashboard-actions">
+                <div class="dashboard-date" id="currentDate">Welcome</div>
+                <a class="dashboard-admin-btn" href="admin.html" data-admin-only>Admin Window &rarr;</a>
+            </div>
+        </section>
+
+        <!-- These are sample figures for the layout. Replace them with real church data. -->
+        <section class="dashboard-grid" aria-label="Church overview">
+            <article class="dash-card">
+                <div class="dash-card-top">
+                    <span>Registered Members</span>
+                    <span class="dash-icon" aria-hidden="true">♙</span>
+                </div>
+                <strong class="dash-number">77 </strong>
+                <span class="dash-note">Member records</span>
+            </article>
+
+            <article class="dash-card">
+                <div class="dash-card-top">
+                    <span>Cell Groups</span>
+                    <span class="dash-icon" aria-hidden="true">♧</span>
+                </div>
+                <strong class="dash-number">4 </strong>
+                <span class="dash-note">Active Cell Groups</span>
+            </article>
+
+            <article class="dash-card">
+                <div class="dash-card-top">
+                    <span>Ministries</span>
+                    <span class="dash-icon" aria-hidden="true">✦</span>
+                </div>
+                <strong class="dash-number">4</strong>
+                <span class="dash-note">Ministry departments listed</span>
+            </article>
+
+            <article class="dash-card">
+                <div class="dash-card-top">
+                    <span>Upcoming Events</span>
+                    <span class="dash-icon" aria-hidden="true">▦</span>
+                </div>
+                <strong class="dash-number"> No upcoming events</strong>
+                <span class="dash-note">Events to be updated</span>
+            </article>
+        </section>
+
+        <section class="dashboard-lower">
+            <div class="dashboard-panel">
+                <div class="panel-heading">
+                    <h2>Upcoming Church Activities</h2>
+                    <a href="events.html">View all</a>
+                </div>
+
+                <div class="event-list">
+                    <div class="event-item">
+                        <div class="event-date">SUN<small>WEEKLY</small></div>
+                        <div class="event-details">
+                            <strong>Sunday Worship Service</strong>
+                            <span>We have two services each Sunday.<br>
+                                 Bible study and teaching and the main service. 
+                                 <br>
+                                The first service is at 8:30am and the main service is at 10:30am.
+                                <br> the main service is streamed live on our Facebook channel.</span>
+                                </span>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date">TBA<small>DATE</small></div>
+                        <div class="event-details">
+                            <strong>Midweek Fellowship</strong>
+                            <span>Fellowship and spiritual growth. <br>
+                             Planned activities and fellowships are communicated</span>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date">TBA<small>DATE</small></div>
+                        <div class="event-details">
+                            <strong>Prayer Meeting</strong>
+                            <span>Prayer and intercession always 
+                                happen in the church where there are keshas 
+                                every first saturday of the month.
+                           <br> The prayer meeting is held at 6:00pm and is open to all members.
+                          <br>
+                          There are prayers every Sunday morning to all willing members as from 4:30am to 6:30am.</span> 
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-notice">
+                    <strong>Reminder:</strong> Keep this section updated with confirmed dates,
+                    times, venues and announcements so members can plan ahead.
+                </div>
+            </div>
+
+            <div class="dashboard-panel">
+                <div class="panel-heading">
+                    <h2>Quick Access</h2>
+                </div>
+
+                <div class="quick-links">
+                    <a class="quick-link" href="Cellgroups.html"><span>♧</span> Cell Groups</a>
+                    <a class="quick-link" href="Children.html"><span>♡</span> Children</a>
+                    <a class="quick-link" href="Men.html"><span>✦</span> Men</a>
+                    <a class="quick-link" href="Women.html"><span>✦</span> Women</a>
+                    <a class="quick-link" href="praiseW.html"><span>♫</span> Praise &amp; Worship</a>
+                    <a class="quick-link" href="admin.html#finance" data-admin-only><span>▤</span> Finance</a>
+                    <a class="quick-link quick-link-admin" href="admin.html" data-admin-only><span>⚙</span> Admin Window</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-bar">
+        <a href="about.html">About</a>
+        <a href="Contact.html">Contact</a>
+        <a href="events.html">Events</a>
+    </footer>
+
+
+    <script>
+        
+        // Sync overview counts and notice with Admin updates when available.
+        function syncDashboardFromAdmin() {
+            const statNumbers = document.querySelectorAll(".dashboard-grid .dash-number");
+            const statNotes = document.querySelectorAll(".dashboard-grid .dash-note");
+
+            function readArray(key) {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(key) || "null");
+                    return Array.isArray(parsed) ? parsed : null;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            const members = readArray("ralichaMembers");
+            if (members && statNumbers[0]) {
+                statNumbers[0].textContent = String(members.length);
+            }
+
+            const cells = readArray("ralichaCellGroups");
+            if (cells && statNumbers[1]) {
+                statNumbers[1].textContent = String(cells.length);
+            }
+
+            const ministries = readArray("ralichaMinistries");
+            if (ministries && statNumbers[2]) {
+                statNumbers[2].textContent = String(ministries.length);
+            }
+
+            const events = readArray("ralichaEvents");
+            if (events && statNumbers[3]) {
+                statNumbers[3].textContent = String(events.length);
+                if (statNotes[3]) {
+                    statNotes[3].textContent = "Published church events";
+                }
+            }
+
+            try {
+                const content = JSON.parse(localStorage.getItem("ralichaContent") || "null");
+                const noticeBox = document.querySelector(".dashboard-notice");
+                if (content && content.announcement && noticeBox) {
+                    noticeBox.innerHTML = "";
+                    const strong = document.createElement("strong");
+                    strong.textContent = "Announcement: ";
+                    noticeBox.appendChild(strong);
+                    noticeBox.appendChild(document.createTextNode(content.announcement));
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        syncDashboardFromAdmin();
+
+        // Display today's date automatically.
+        const dateElement = document.getElementById("currentDate");
+        const today = new Date();
+
+        dateElement.textContent = today.toLocaleDateString("en-KE", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    </script>
+</body>
+</html>
