@@ -1,0 +1,717 @@
+
+/* ================================
+   RALICHA CHURCH AUTHENTICATION
+================================ */
+
+:root {
+    --background: #0b0e14;
+    --panel: #10141d;
+    --card: #171d28;
+
+    --gold: #fca311;
+    --gold-light: #ffb703;
+
+    --text: #f8fafc;
+    --muted: #aeb8c7;
+
+    --border: rgba(255, 255, 255, 0.09);
+
+    --danger: #ff7777;
+    --success: #7ee0a1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* Main layout */
+
+.auth-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+
+/* Branding side */
+
+.auth-brand {
+    position: relative;
+    min-height: 100vh;
+    padding: 45px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 20% 20%,
+        rgba(214, 179, 106, 0.12), transparent 35%),
+        linear-gradient(145deg, #101b2d, #080d18);
+}
+
+.auth-brand::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(214, 179, 106, 0.12);
+    border-radius: 50%;
+    right: -180px;
+    bottom: -180px;
+}
+
+.auth-brand::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(214, 179, 106, 0.08);
+    border-radius: 50%;
+    right: -110px;
+    bottom: -110px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 18px;
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-top: 3px;
+}
+
+.logo-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    border-radius: 12px;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.brand-content h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.15;
+    font-weight: 600;
+}
+
+.brand-content h1 span {
+    color: var(--gold);
+}
+
+.brand-description {
+    max-width: 400px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+.brand-footer {
+    position: relative;
+    z-index: 1;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.brand-footer p {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.brand-footer span {
+    color: var(--gold);
+}
+
+
+/* Authentication panel */
+
+.auth-panel {
+    min-height: 100vh;
+    padding: 35px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--panel);
+}
+
+.auth-top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.back-link {
+    color: var(--muted);
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+.back-link span {
+    margin-right: 6px;
+}
+
+.mobile-logo {
+    display: none;
+}
+
+
+/* Auth card */
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    margin: 45px auto;
+}
+
+.auth-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 5px;
+    background: #080e1a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+.switch-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.switch-btn.active {
+    background: var(--card);
+    color: var(--gold);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.role-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.role-btn {
+    border: 1px solid var(--border);
+    background: #080e1a;
+    color: var(--muted);
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.role-btn:hover {
+    border-color: rgba(214, 179, 106, 0.45);
+    color: var(--text);
+}
+
+.role-btn.active {
+    background: rgba(214, 179, 106, 0.14);
+    border-color: var(--gold);
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.switch-text.hidden {
+    display: none;
+}
+
+
+/* Form */
+
+.auth-form {
+    display: block;
+}
+
+.auth-form.hidden {
+    display: none;
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.form-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 9px;
+    color: #dce1e9;
+}
+
+.form-group input {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+    color: var(--text);
+    background: #080e1a;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    transition: border 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #657186;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(214, 179, 106, 0.08);
+}
+
+
+/* Password field */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Form options */
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 5px 0 25px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.remember-label input {
+    accent-color: var(--gold);
+}
+
+.forgot-link {
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+
+/* Submit button */
+
+.submit-btn {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--gold), #b9954d);
+    color: #101521;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.submit-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.submit-btn span {
+    font-size: 19px;
+}
+
+
+/* Messages */
+
+.form-message {
+    min-height: 20px;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-message.error {
+    color: var(--danger);
+}
+
+.form-message.success {
+    color: var(--success);
+}
+
+
+/* Switch text */
+
+.switch-text {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.switch-text button {
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+
+/* Bottom */
+
+.auth-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #657186;
+    font-size: 11px;
+}
+
+
+/* Accessibility focus */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brand {
+        display: none;
+    }
+
+    .auth-panel {
+        padding: 25px 6%;
+    }
+
+    .auth-top {
+        justify-content: space-between;
+    }
+
+    .mobile-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .mobile-logo .logo-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 21px;
+        border-radius: 9px;
+    }
+
+    .auth-card {
+        max-width: 460px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .auth-panel {
+        padding: 20px 5%;
+    }
+
+    .back-link {
+        font-size: 12px;
+    }
+
+    .mobile-logo {
+        font-size: 11px;
+    }
+
+    .auth-card {
+        margin: 35px auto;
+    }
+
+    .form-heading h2 {
+        font-size: 26px;
+    }
+
+    .auth-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 7px;
+    }
+
+    .form-options {
+        align-items: flex-start;
+    }
+}
+
+/* =====================================
+   RALICHA AUTH THEME MATCH
+   Keep existing authentication layout
+===================================== */
+
+/* Page background */
+
+body {
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(252, 163, 17, 0.07),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(252, 163, 17, 0.04),
+            transparent 35%
+        ),
+        #0b0e14;
+}
+
+
+/* Branding panel */
+
+.auth-brand {
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(252, 163, 17, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #101722,
+            #0b0e14
+        );
+}
+
+
+/* Authentication panel */
+
+.auth-panel {
+    background: rgba(16, 20, 29, 0.92);
+    backdrop-filter: blur(15px);
+}
+
+
+/* Logo */
+
+.logo-icon,
+.mobile-logo .logo-icon {
+    border-color: #fca311;
+    color: #fca311;
+}
+
+.logo small {
+    color: #fca311;
+}
+
+
+/* Headings and accent text */
+
+.eyebrow,
+.brand-footer span,
+.back-link:hover,
+.forgot-link,
+.switch-text button,
+.password-toggle {
+    color: #fca311;
+}
+
+.brand-content h1 span {
+    color: #fca311;
+}
+
+
+/* Auth card */
+
+.auth-card {
+    padding: 28px;
+    border: 1px solid rgba(252, 163, 17, 0.12);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.2),
+        0 0 25px rgba(252, 163, 17, 0.025);
+}
+
+
+/* Login / Register switch */
+
+.auth-switch {
+    background: #0b0e14;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.switch-btn.active {
+    background: rgba(252, 163, 17, 0.09);
+    color: #fca311;
+}
+
+
+/* Form fields */
+
+.form-group input {
+    background: #0b0e14;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+}
+
+.form-group input:focus {
+    border-color: #fca311;
+
+    box-shadow:
+        0 0 0 3px rgba(252, 163, 17, 0.1);
+}
+
+
+/* Submit button */
+
+.submit-btn {
+    background: linear-gradient(
+        135deg,
+        #fca311,
+        #ffb703
+    );
+
+    color: #111827;
+}
+
+.submit-btn:hover {
+    filter: brightness(1.08);
+}
+
+
+/* Decorative circles */
+
+.auth-brand::before {
+    border-color: rgba(252, 163, 17, 0.12);
+}
+
+.auth-brand::after {
+    border-color: rgba(252, 163, 17, 0.07);
+}
+
+
+/* Form footer */
+
+.auth-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 18px;
+}
+
+
+/* Responsive card spacing */
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 22px 18px;
+    }
+}
